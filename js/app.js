@@ -43,10 +43,18 @@ function setPage(page){
 function applyTheme(){
   const p=currentPalette();
   const root=document.documentElement;
-  root.style.setProperty("--bg",p.bg);
-  root.style.setProperty("--ink",p.ink);
-  root.style.setProperty("--accent",p.accent);
-  root.style.setProperty("--soft",p.soft);
+  const variables = {
+    "--bg":p.bg, "--ink":p.ink, "--accent":p.accent, "--soft":p.soft,
+    "--paper":p.surface, "--surface":p.surface, "--surface-2":p.surface2,
+    "--surface-3":p.surface3, "--surface-4":p.surface4,
+    "--muted":p.muted, "--line":p.line, "--hover":p.hover,
+    "--inverse-bg":p.inverseBg, "--inverse-bg-2":p.inverseBg2,
+    "--inverse-text":p.inverseText, "--inverse-muted":p.inverseMuted,
+    "--inverse-soft":p.inverseSoft, "--inverse-accent":p.inverseAccent,
+    "--inverse-line":p.inverseLine, "--inverse-accent-text":p.inverseAccentText,
+    "--accent-text":p.accentText, "--plant-filter":p.plantFilter || "none"
+  };
+  Object.entries(variables).forEach(([name,value])=>root.style.setProperty(name,value));
 }
 function updateBrand(){
   const name=escapeHTML(state.name.trim() || "FLORA 404");

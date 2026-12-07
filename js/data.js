@@ -1,7 +1,34 @@
 export const PALETTES = {
-  herbarium: { id:"herbarium", name:"Гербарий", role:"Основная", bg:"#F1F0E7", ink:"#21382A", accent:"#48704C", soft:"#D5DDCB", accentText:"#FFFFFF", description:"Классический ботанический архив" },
-  bioluminescence: { id:"bioluminescence", name:"Биолюминесценция", role:"Ночная", bg:"#14221C", ink:"#EDF3E7", accent:"#BCE478", soft:"#293E33", accentText:"#14221C", description:"Ночная лаборатория и светящиеся виды" },
-  anomaly: { id:"anomaly", name:"Аномалия", role:"Цифровая", bg:"#EFEDF4", ink:"#242033", accent:"#6743B5", soft:"#DCD3EE", accentText:"#FFFFFF", description:"Цифровой сбой в системе классификации" }
+  herbarium: {
+    id:"herbarium", name:"Гербарий", role:"Основная",
+    bg:"#F1F0E7", ink:"#21382A", accent:"#48704C", soft:"#D5DDCB", accentText:"#FFFFFF",
+    surface:"#F8F7F0", surface2:"#E8EADF", surface3:"#E5E9DE", surface4:"#FBFAF5",
+    muted:"#778174", line:"#D9DDD1", hover:"#DFE4D8",
+    inverseBg:"#20372A", inverseBg2:"#3B5942", inverseText:"#F1F0E7",
+    inverseMuted:"#B5C4AC", inverseSoft:"#C0CDBA", inverseAccent:"#BCE478",
+    inverseLine:"#526653", inverseAccentText:"#1F3427", plantFilter:"none",
+    description:"Классический ботанический архив"
+  },
+  bioluminescence: {
+    id:"bioluminescence", name:"Биолюминесценция", role:"Ночная",
+    bg:"#14221C", ink:"#EDF3E7", accent:"#BCE478", soft:"#293E33", accentText:"#14221C",
+    surface:"#1C2D24", surface2:"#19291F", surface3:"#293E33", surface4:"#203329",
+    muted:"#A8B6A3", line:"#3A4B3D", hover:"#314A38",
+    inverseBg:"#0D1812", inverseBg2:"#1C3022", inverseText:"#EDF3E7",
+    inverseMuted:"#B7C7B0", inverseSoft:"#C9D8C2", inverseAccent:"#BCE478",
+    inverseLine:"#3D5644", inverseAccentText:"#14221C", plantFilter:"saturate(1.12)",
+    description:"Ночная лаборатория и светящиеся виды"
+  },
+  anomaly: {
+    id:"anomaly", name:"Аномалия", role:"Цифровая",
+    bg:"#EFEDF4", ink:"#242033", accent:"#6743B5", soft:"#DCD3EE", accentText:"#FFFFFF",
+    surface:"#F8F6FB", surface2:"#E8E4EF", surface3:"#E1DCEC", surface4:"#FBFAFD",
+    muted:"#77718A", line:"#D4CDE2", hover:"#DDD6EC",
+    inverseBg:"#242033", inverseBg2:"#39304F", inverseText:"#EFEDF4",
+    inverseMuted:"#C6BBDD", inverseSoft:"#D8D1E6", inverseAccent:"#B9A5E7",
+    inverseLine:"#5E527B", inverseAccentText:"#242033", plantFilter:"hue-rotate(138deg) saturate(.92)",
+    description:"Цифровой сбой в системе классификации"
+  }
 };
 
 export const FONTS = {

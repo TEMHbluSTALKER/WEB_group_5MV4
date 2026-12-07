@@ -3,6 +3,7 @@
   body{background:#fff!important;color:#21382A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .app-shell,.toast,.storage-notice{display:none!important}
   .print-sheet{display:block!important;font-family:Arial,sans-serif;color:#21382A}
+  .print-sheet img{filter:var(--plant-filter,none)}
   .print-cover{padding:22mm 0 15mm;border-bottom:1px solid #AEB9A9;margin-bottom:12mm}
   .print-cover h1{font:700 34pt Arial,sans-serif;letter-spacing:-2px;margin:0 0 5mm}
   .print-cover p{font:italic 18pt Georgia,serif;margin:0}
