@@ -53,11 +53,17 @@ export const DEFAULT_STATE = {
   goal:"Исследование и каталогизация несуществующих растений и аномальных форм жизни.",
   character:"Научный, загадочный, экспериментальный",
   paletteId:"herbarium",
-  fontId:"cormorant",
-  fontSize:32,
-  fontWeight:500,
+  headingFontId:"cormorant",
+  headingWeight:600,
+  headingSize:48,
+  bodyFontId:"manrope",
+  bodyWeight:400,
+  bodySize:15,
+  techFontId:"plex",
+  techWeight:400,
+  typeHeading:"Архив невозможной флоры",
+  typeBody:"Мы исследуем растения, которые не существуют в природе. Каждый образец получает собственный индекс, описание и статус наблюдения.",
   layoutId:"herbarium",
-  previewText:"Невозможное тоже растёт.",
   specimenId:"006"
 };
 

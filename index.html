@@ -140,21 +140,68 @@
           <div><p class="eyebrow"><span>03</span> / ТИПОГРАФИЧЕСКАЯ СИСТЕМА</p><h1>Форма <em>звучания.</em></h1><p class="intro">Настройте характер текста. Изменения применяются к демонстрационным материалам и макетам.</p></div>
           <div class="heading-stamp"><span>TYPE</span><strong>Aa</strong><small>SPECIMEN / FONT</small></div>
         </div>
-        <div class="type-layout">
+        <div class="type-layout type-system-layout">
           <div class="type-controls">
-            <label class="field"><span>Гарнитура</span><select id="font-select" data-state="fontId"><option value="cormorant">Cormorant Garamond — антиква</option><option value="manrope">Manrope — гротеск</option><option value="plex">IBM Plex Mono — моно</option></select></label>
-            <div class="control-block"><div class="control-heading"><label for="font-size">Размер текста</label><output id="font-size-value">32 px</output></div><input id="font-size" type="range" min="18" max="56" step="1" value="32" data-state="fontSize"></div>
-            <label class="field"><span>Насыщенность</span><select id="font-weight" data-state="fontWeight"><option value="400">Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option><option value="700">Bold / 700</option></select></label>
-            <label class="field"><span>Текст для пробы</span><textarea id="preview-text" data-state="previewText" rows="3">Невозможное тоже растёт.</textarea></label>
+            <div class="type-controls-head"><span class="eyebrow">TYPE CONTROL / 03 ROLES</span><span class="type-controls-status">LIVE SETTINGS</span></div>
+
+            <section class="type-role-control">
+              <div class="type-role-heading"><span>01</span><strong>Заголовки</strong><small>DISPLAY</small></div>
+              <label class="field"><span>Гарнитура</span><select id="heading-font" data-state="headingFontId"><option value="cormorant">Cormorant Garamond — антиква</option><option value="manrope">Manrope — гротеск</option><option value="plex">IBM Plex Mono — моно</option></select></label>
+              <div class="type-role-row">
+                <label class="field"><span>Насыщенность</span><select id="heading-weight" data-state="headingWeight"><option value="400">Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option><option value="700">Bold / 700</option></select></label>
+                <div class="control-block"><div class="control-heading"><label for="heading-size">Размер</label><output id="heading-size-value">48 px</output></div><input id="heading-size" type="range" min="30" max="68" step="1" value="48" data-state="headingSize"></div>
+              </div>
+            </section>
+
+            <section class="type-role-control">
+              <div class="type-role-heading"><span>02</span><strong>Основной текст</strong><small>BODY</small></div>
+              <label class="field"><span>Гарнитура</span><select id="body-font" data-state="bodyFontId"><option value="cormorant">Cormorant Garamond — антиква</option><option value="manrope" selected>Manrope — гротеск</option><option value="plex">IBM Plex Mono — моно</option></select></label>
+              <div class="type-role-row">
+                <label class="field"><span>Насыщенность</span><select id="body-weight" data-state="bodyWeight"><option value="400" selected>Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option><option value="700">Bold / 700</option></select></label>
+                <div class="control-block"><div class="control-heading"><label for="body-size">Размер</label><output id="body-size-value">15 px</output></div><input id="body-size" type="range" min="12" max="22" step="1" value="15" data-state="bodySize"></div>
+              </div>
+            </section>
+
+            <section class="type-role-control">
+              <div class="type-role-heading"><span>03</span><strong>Технические подписи</strong><small>CAPTIONS</small></div>
+              <label class="field"><span>Гарнитура</span><select id="tech-font" data-state="techFontId"><option value="cormorant">Cormorant Garamond — антиква</option><option value="manrope">Manrope — гротеск</option><option value="plex" selected>IBM Plex Mono — моно</option></select></label>
+              <label class="field"><span>Насыщенность</span><select id="tech-weight" data-state="techWeight"><option value="400" selected>Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option><option value="700">Bold / 700</option></select></label>
+            </section>
+
+            <div class="type-text-inputs">
+              <p class="eyebrow">ТЕКСТ ДЛЯ ПРЕДПРОСМОТРА</p>
+              <label class="field"><span>Заголовок</span><input id="type-heading-text" data-state="typeHeading" maxlength="90" value="Архив невозможной флоры"></label>
+              <label class="field"><span>Основной текст</span><textarea id="type-body-text" data-state="typeBody" rows="4">Мы исследуем растения, которые не существуют в природе. Каждый образец получает собственный индекс, описание и статус наблюдения.</textarea></label>
+            </div>
+
             <div class="font-specimen-list">
               <div><span>01</span><strong class="font-cormorant">Ag</strong><small>CORMORANT GARAMOND</small></div>
               <div><span>02</span><strong class="font-manrope">Ag</strong><small>MANROPE</small></div>
               <div><span>03</span><strong class="font-plex">Ag</strong><small>IBM PLEX MONO</small></div>
             </div>
           </div>
-          <div class="type-preview-panel">
+
+          <div class="type-preview-panel type-specimen-panel" id="type-preview-panel">
             <div class="type-preview-head"><span>LIVE TYPE SPECIMEN</span><span>RU / EN / 001</span></div>
-            <div class="type-preview-main" id="type-preview-main">Невозможное тоже растёт.</div>
+            <div class="type-specimen-intro">
+              <div class="type-specimen-kicker">BOTANICAL ANOMALY ARCHIVE <span>/ FIELD NOTES</span></div>
+              <div class="type-specimen-index">006</div>
+            </div>
+            <h2 class="type-specimen-title" id="type-preview-heading">Архив невозможной флоры</h2>
+            <p class="type-specimen-lead">Исследуем то, чего не существует. Документируем то, что невозможно объяснить.</p>
+            <div class="type-specimen-rule"></div>
+            <div class="type-specimen-body-grid">
+              <div>
+                <p class="type-specimen-label">ОПИСАНИЕ ОБРАЗЦА</p>
+                <p class="type-specimen-body" id="type-preview-body">Мы исследуем растения, которые не существуют в природе. Каждый образец получает собственный индекс, описание и статус наблюдения.</p>
+              </div>
+              <aside class="type-specimen-card">
+                <span class="type-specimen-label">ARCHIVE ENTRY / 006</span>
+                <strong>Flora nullis</strong>
+                <span>Флора нулевого типа</span>
+                <div class="type-specimen-card-foot"><b>STATUS</b><b>UNKNOWN</b></div>
+              </aside>
+            </div>
             <div class="type-preview-meta"><span>FLORA 404</span><span>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ</span><span>0123456789</span></div>
             <div class="type-preview-bottom"><span>THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG</span><span>КИРИЛЛИЦА / LATIN</span></div>
           </div>

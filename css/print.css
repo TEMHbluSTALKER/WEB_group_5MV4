@@ -19,5 +19,7 @@
   .print-poster,.print-social{border:1px solid #CCD3C8;padding:5mm;min-height:90mm;background:#F1F0E7}
   .print-poster h3,.print-social h3{font:700 19pt Arial,sans-serif;margin:0 0 4mm}
   .print-small{font:6pt monospace;letter-spacing:.7px}
+  .print-type-role{border-top:1px solid #D4DCCF;padding-top:2mm;margin-top:3mm}
+  .print-type-role p{margin:2mm 0}
   .print-foot{border-top:1px solid #CBD3C6;padding-top:3mm;margin-top:8mm;font:6pt monospace;color:#71806F}
 }
