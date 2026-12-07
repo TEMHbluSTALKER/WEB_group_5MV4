@@ -353,21 +353,47 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .type-specimen-panel .type-preview-meta{font-size:var(--spec-tech-size,8px)}
 
 
-/* Selected botanical illustrations: preserve their original paper and pigment colors. */
-.hero-art{
-  background:#FBF0E2;
-}
-.hero-art:before,.hero-art:after{
-  border-color:rgba(72,112,76,.18);
-}
-.hero-art img{
-  width:min(88%,340px);
-  height:300px;
-  filter:drop-shadow(0 8px 12px rgba(58,48,35,.10));
-}
-.art-index,.art-caption{
-  color:#68745F;
-}
 .mock-plant{
   filter:none;
+}
+
+
+/* Transparent specimen cutouts and cleaner botanical compositions. */
+.hero-art{
+  background:radial-gradient(circle at 50% 50%,var(--inverse-bg-2) 0,var(--inverse-bg) 66%);
+}
+.hero-art:before,.hero-art:after{
+  content:none;
+}
+.hero-art img{
+  width:min(82%,320px);
+  height:292px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.12));
+}
+
+/* Keep specimen artwork clear of headings and subtitles in the brand applications. */
+.poster-mockup .mock-plant{
+  width:70%;
+  height:46%;
+  left:15%;
+  top:34%;
+}
+.poster-mockup.layout-dossier .mock-plant{
+  width:56%;
+  height:44%;
+  left:40%;
+  top:42%;
+}
+.social-mockup .mock-plant{
+  width:62%;
+  height:47%;
+  left:19%;
+  top:35%;
+}
+.social-mockup.layout-dossier .mock-plant{
+  width:51%;
+  height:47%;
+  left:46%;
+  top:37%;
 }
