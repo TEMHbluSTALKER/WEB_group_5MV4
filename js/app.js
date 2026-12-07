@@ -95,12 +95,13 @@ function updateTypography(){
   const controls = [
     ["heading-font","headingFontId"],["heading-weight","headingWeight"],["heading-size","headingSize"],
     ["body-font","bodyFontId"],["body-weight","bodyWeight"],["body-size","bodySize"],
-    ["tech-font","techFontId"],["tech-weight","techWeight"],
+    ["tech-font","techFontId"],["tech-weight","techWeight"],["tech-size","techSize"],
     ["type-heading-text","typeHeading"],["type-body-text","typeBody"]
   ];
   controls.forEach(([id,key])=>{ const el=document.getElementById(id); if(el) el.value=state[key]; });
   $("#heading-size-value").textContent=`${state.headingSize} px`;
   $("#body-size-value").textContent=`${state.bodySize} px`;
+  $("#tech-size-value").textContent=`${state.techSize} px`;
 
   const panel=$("#type-preview-panel");
   panel.style.setProperty("--spec-heading-font",fontFor("heading").family);
@@ -111,6 +112,7 @@ function updateTypography(){
   panel.style.setProperty("--spec-body-size",`${state.bodySize}px`);
   panel.style.setProperty("--spec-tech-font",fontFor("tech").family);
   panel.style.setProperty("--spec-tech-weight",state.techWeight);
+  panel.style.setProperty("--spec-tech-size",`${state.techSize}px`);
   $("#type-preview-heading").textContent=state.typeHeading || "Введите заголовок";
   $("#type-preview-body").textContent=state.typeBody || "Введите основной текст";
 }
@@ -120,7 +122,7 @@ function renderMockups(){
   const slogan=escapeHTML(state.slogan.trim()||"Архив невозможной флоры");
   const specimenName=escapeHTML(s.name);
   const specimenLatin=escapeHTML(s.latin);
-  const commonStyle=`--mock-bg:${p.bg};--mock-ink:${p.ink};--mock-accent:${p.accent};--mock-accent-text:${p.accentText};--mock-heading-font:${headingFont.family};--mock-heading-weight:${state.headingWeight};--mock-heading-size:${state.headingSize}px;--mock-body-font:${bodyFont.family};--mock-body-weight:${state.bodyWeight};--mock-tech-font:${techFont.family};--mock-tech-weight:${state.techWeight}`;
+  const commonStyle=`--mock-bg:${p.bg};--mock-ink:${p.ink};--mock-accent:${p.accent};--mock-accent-text:${p.accentText};--mock-heading-font:${headingFont.family};--mock-heading-weight:${state.headingWeight};--mock-heading-size:${state.headingSize}px;--mock-body-font:${bodyFont.family};--mock-body-weight:${state.bodyWeight};--mock-tech-font:${techFont.family};--mock-tech-weight:${state.techWeight};--mock-tech-size:${state.techSize}px`;
   const layout=state.layoutId==="dossier"?"layout-dossier":"layout-herbarium";
   $("#poster-mockup").className=`poster-mockup ${layout}`;
   $("#poster-mockup").setAttribute("style",commonStyle);
@@ -148,7 +150,7 @@ function renderPrintSheet(){
     <div class="print-cover"><div class="print-meta">BOTANICAL ANOMALY ARCHIVE / BRAND GUIDELINES / 2026</div><h1>${name}</h1><p>${slogan}</p><div class="print-meta">FL—404—${s.id} &nbsp; / &nbsp; SPECIMEN ${s.id}</div></div>
     <section class="print-section"><h2>01 / Бриф бренда</h2><p><b>Аудитория:</b> ${safe(state.audience)}</p><p><b>Цель:</b> ${safe(state.goal)}</p><p><b>Характер:</b> ${safe(state.character)}</p></section>
     <section class="print-section"><h2>02 / Цветовая система — ${p.name}</h2><div class="print-swatch-row">${swatches.map(([label,hex])=>`<div class="print-swatch" style="background:${hex}" title="${label} ${hex}"></div>`).join("")}</div><p>${swatches.map(([label,hex])=>`${label}: ${hex}`).join(" &nbsp; · &nbsp; ")}</p></section>
-    <section class="print-section"><h2>03 / Типографическая система</h2><div class="print-type-role"><p><b>Заголовки:</b> ${headingFont.label} · ${state.headingWeight} · ${state.headingSize}px</p><p style="font-family:${headingFont.family};font-size:${Math.min(state.headingSize,34)}px;font-weight:${state.headingWeight}">${safe(state.typeHeading)}</p></div><div class="print-type-role"><p><b>Основной текст:</b> ${bodyFont.label} · ${state.bodyWeight} · ${state.bodySize}px</p><p style="font-family:${bodyFont.family};font-size:${state.bodySize}px;font-weight:${state.bodyWeight}">${safe(state.typeBody)}</p></div><div class="print-type-role"><p><b>Технические подписи:</b> ${techFont.label} · ${state.techWeight}</p><p class="print-small" style="font-family:${techFont.family};font-weight:${state.techWeight}">FL—404—${s.id} / ${s.latin.toUpperCase()} / STATUS: ${s.status}</p></div></section>
+    <section class="print-section"><h2>03 / Типографическая система</h2><div class="print-type-role"><p><b>Заголовки:</b> ${headingFont.label} · ${state.headingWeight} · ${state.headingSize}px</p><p style="font-family:${headingFont.family};font-size:${Math.min(state.headingSize,34)}px;font-weight:${state.headingWeight}">${safe(state.typeHeading)}</p></div><div class="print-type-role"><p><b>Основной текст:</b> ${bodyFont.label} · ${state.bodyWeight} · ${state.bodySize}px</p><p style="font-family:${bodyFont.family};font-size:${state.bodySize}px;font-weight:${state.bodyWeight}">${safe(state.typeBody)}</p></div><div class="print-type-role"><p><b>Технические подписи:</b> ${techFont.label} · ${state.techWeight} · ${state.techSize}px</p><p class="print-small" style="font-family:${techFont.family};font-weight:${state.techWeight};font-size:${state.techSize}px">FL—404—${s.id} / ${s.latin.toUpperCase()} / STATUS: ${s.status}</p></div></section>
     <section class="print-section"><h2>04 / Архивный образец</h2><div class="print-grid"><div><p><b>${s.name}</b> / <i>${s.latin}</i></p><p>${s.property}</p><p class="print-small">FL—404—${s.id} / ${s.status}</p></div><img src="${s.file}" alt="${s.name}" style="width:100%;max-height:65mm;object-fit:contain"></div></section>
     <section class="print-section"><h2>05 / Фирменные носители</h2><div class="print-assets"><div class="print-poster"><div class="print-small">01 / POSTER</div><h3>${name}</h3><p>${slogan}</p><img src="${s.file}" alt="" style="width:100%;height:53mm;object-fit:contain"><p class="print-small">${s.latin} / FL—404—${s.id}</p></div><div class="print-social"><div class="print-small">02 / SOCIAL CARD</div><h3>${name}</h3><p>${slogan}</p><img src="${s.file}" alt="" style="width:100%;height:53mm;object-fit:contain"><p class="print-small">${s.latin} / ARCHIVE ENTRY</p></div></div></section>
     <div class="print-foot">FLORA 404 · АРХИВ НЕВОЗМОЖНОЙ ФЛОРЫ · НАСТРОЙКИ ЭТОГО БРЕНДБУКА СОХРАНЕНЫ ЛОКАЛЬНО</div>`;
@@ -170,11 +172,11 @@ $$("[data-state]").forEach(control=>{
   control.addEventListener(eventName,()=>{
     const key=control.dataset.state;
     let value=control.value;
-    if(["headingWeight","headingSize","bodyWeight","bodySize","techWeight"].includes(key)) value=Number(value);
+    if(["headingWeight","headingSize","bodyWeight","bodySize","techWeight","techSize"].includes(key)) value=Number(value);
     state[key]=value;
     if(key==="name" || key==="slogan"){
       updateBrand(); renderMockups(); renderPrintSheet();
-    } else if(["headingFontId","headingWeight","headingSize","bodyFontId","bodyWeight","bodySize","techFontId","techWeight","typeHeading","typeBody"].includes(key)){
+    } else if(["headingFontId","headingWeight","headingSize","bodyFontId","bodyWeight","bodySize","techFontId","techWeight","techSize","typeHeading","typeBody"].includes(key)){
       updateTypography(); renderMockups(); renderPrintSheet();
     } else if(key==="specimenId"){
       renderMockups(); renderPrintSheet();

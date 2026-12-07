@@ -61,6 +61,7 @@ export const DEFAULT_STATE = {
   bodySize:15,
   techFontId:"plex",
   techWeight:400,
+  techSize:8,
   typeHeading:"Архив невозможной флоры",
   typeBody:"Мы исследуем растения, которые не существуют в природе. Каждый образец получает собственный индекс, описание и статус наблюдения.",
   layoutId:"herbarium",

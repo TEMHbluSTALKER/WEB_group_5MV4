@@ -1,9 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
-<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none"><path d="M210 65C210 140 210 240 210 425"/>
-<path d="M210 190C154 184 118 144 135 94C185 100 213 140 210 190Z" fill="#48704C" fill-opacity=".6"/>
-<path d="M210 252C270 243 304 198 281 150C232 158 207 201 210 252Z" fill="#48704C" fill-opacity=".6"/>
-<path d="M210 315C157 307 126 274 137 232C183 232 209 267 210 315Z" fill="#48704C" fill-opacity=".55"/>
-<path d="M210 425C176 439 157 459 151 479M210 425C238 438 259 460 270 478M210 425C206 455 207 466 210 482" stroke-dasharray="4 6"/>
-<path d="M210 190L139 99M210 252L280 155M210 315L142 237" stroke="#DCE8D2" stroke-opacity=".8"/></g>
-<g fill="none" stroke="#DCE8D2" stroke-dasharray="3 7"><ellipse cx="210" cy="250" rx="120" ry="175"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-004</text><text x="22" y="45">RADIX LEVITAS</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>
+  <defs>
+    <linearGradient id="leafMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BCE478" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#48704C" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#48704C" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="leafSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3F8ED" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#BCE478" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke="#DCE8D2" stroke-opacity=".30" stroke-width="1">
+    <circle cx="210" cy="245" r="165" stroke-dasharray="4 10"/>
+    <circle cx="210" cy="245" r="132"/>
+    <path d="M30 245h360M210 30v440M60 95l300 300M360 95L60 395" stroke-opacity=".12"/>
+  </g>
+
+  <g fill="none" stroke="#48704C" stroke-opacity=".2" stroke-width="1">
+    <path d="M116 412c27-38 63-58 94-61 29 5 61 26 92 61"/>
+    <path d="M145 438c18-33 37-50 59-55M276 438c-18-33-37-50-59-55"/>
+  </g>
+
+  <g stroke="#48704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M210 417C209 377 210 332 210 279C210 201 210 136 210 66"/>
+    <path d="M210 146C176 131 154 104 153 69C185 73 207 98 210 146Z" fill="url(#leafMain)" fill-opacity=".52"/>
+    <path d="M210 198C152 194 114 155 121 109C173 111 206 144 210 198Z" fill="url(#leafMain)" fill-opacity=".52"/>
+    <path d="M210 259C265 253 303 216 299 169C250 173 216 205 210 259Z" fill="url(#leafMain)" fill-opacity=".52"/>
+    <path d="M210 321C159 316 126 286 127 244C171 245 203 271 210 321Z" fill="url(#leafSoft)" fill-opacity=".5"/>
+    <path d="M210 417C206 447 206 460 210 481M210 417C184 431 164 451 150 480M210 417C236 431 256 451 272 480" stroke-dasharray="4 5"/>
+  </g>
+  <g stroke="#DCE8D2" stroke-width="1" fill="none" opacity=".8">
+    <path d="M210 147L154 71M210 198L121 112M210 259L299 172M210 321L128 246"/>
+    <ellipse cx="210" cy="250" rx="114" ry="172" stroke-dasharray="3 7"/>
+    <path d="M110 250c16-22 40-40 73-50M310 250c-16-22-40-40-73-50"/>
+  </g>
+  <g fill="#48704C" font-family="monospace" font-size="8" opacity=".85">
+    <text x="22" y="28">FL-404-004</text>
+    <text x="22" y="42">RADIX LEVITAS</text>
+    <text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE / SPECIMEN SHEET</text>
+  </g>
+</svg>

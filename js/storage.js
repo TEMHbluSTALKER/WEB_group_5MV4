@@ -19,6 +19,7 @@ export function loadState() {
     if (!["herbarium","dossier"].includes(state.layoutId)) state.layoutId = DEFAULT_STATE.layoutId;
     state.headingSize = clamp(Number(state.headingSize) || DEFAULT_STATE.headingSize, 30, 68);
     state.bodySize = clamp(Number(state.bodySize) || DEFAULT_STATE.bodySize, 12, 22);
+    state.techSize = clamp(Number(state.techSize) || DEFAULT_STATE.techSize, 6, 14);
     for (const key of ["headingWeight","bodyWeight","techWeight"]) {
       state[key] = [400,500,600,700].includes(Number(state[key])) ? Number(state[key]) : DEFAULT_STATE[key];
     }

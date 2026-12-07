@@ -1,11 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
-<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none">
-<path d="M210 430C207 340 210 250 210 95"/>
-<path d="M210 340C140 355 78 318 78 255C145 231 196 277 210 340Z" fill="#48704C" fill-opacity=".24"/>
-<path d="M210 285C279 291 341 248 334 186C271 164 223 218 210 285Z" fill="#48704C" fill-opacity=".24"/>
-<path d="M210 220C148 217 113 172 137 113C198 118 226 170 210 220Z" fill="#48704C" fill-opacity=".22"/>
-<path d="M210 160C260 149 283 102 253 57C203 73 187 119 210 160Z" fill="#48704C" fill-opacity=".22"/>
-<path d="M210 340L83 259M210 285L331 191M210 220L141 119M210 160L251 62" stroke="#DCE8D2" stroke-opacity=".85"/>
-<path d="M210 430C170 442 158 459 150 475M210 430C240 442 258 459 267 475M210 430v49" stroke="#DCE8D2"/>
-</g><g fill="#DCE8D2" fill-opacity=".3"><circle cx="148" cy="289" r="8"/><circle cx="270" cy="235" r="7"/><circle cx="176" cy="166" r="6"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-001</text><text x="22" y="45">FILIX VITREA</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>
+  <defs>
+    <linearGradient id="leafMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BCE478" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#48704C" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#48704C" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="leafSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3F8ED" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#BCE478" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke="#DCE8D2" stroke-opacity=".30" stroke-width="1">
+    <circle cx="210" cy="245" r="165" stroke-dasharray="4 10"/>
+    <circle cx="210" cy="245" r="132"/>
+    <path d="M30 245h360M210 30v440M60 95l300 300M360 95L60 395" stroke-opacity=".12"/>
+  </g>
+
+  <g fill="none" stroke="#48704C" stroke-opacity=".2" stroke-width="1">
+    <path d="M116 412c27-38 63-58 94-61 29 5 61 26 92 61"/>
+    <path d="M145 438c18-33 37-50 59-55M276 438c-18-33-37-50-59-55"/>
+  </g>
+
+  <g stroke="#48704C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M210 430C208 398 209 355 210 304C211 230 212 160 210 84"/>
+    <path d="M210 155C182 143 165 119 165 92C191 96 208 119 210 155Z" fill="url(#leafSoft)" fill-opacity=".85"/>
+    <path d="M210 178C169 176 133 145 127 107C173 101 206 132 210 178Z" fill="url(#leafSoft)" fill-opacity=".65"/>
+    <path d="M210 226C154 227 105 190 94 145C154 136 202 171 210 226Z" fill="url(#leafMain)" fill-opacity=".22"/>
+    <path d="M210 287C144 292 84 253 74 205C144 196 203 233 210 287Z" fill="url(#leafMain)" fill-opacity=".16"/>
+    <path d="M210 170C238 156 254 132 256 103C230 107 213 129 210 170Z" fill="url(#leafSoft)" fill-opacity=".85"/>
+    <path d="M210 196C251 193 287 164 294 126C248 118 214 150 210 196Z" fill="url(#leafSoft)" fill-opacity=".68"/>
+    <path d="M210 246C266 245 316 210 327 165C266 154 219 188 210 246Z" fill="url(#leafMain)" fill-opacity=".22"/>
+    <path d="M210 304C277 308 335 273 346 225C276 216 217 250 210 304Z" fill="url(#leafMain)" fill-opacity=".16"/>
+  </g>
+  <g stroke="#DCE8D2" stroke-width="1" fill="none" opacity=".8">
+    <path d="M210 164L167 94M210 189L127 110M210 227L95 148M210 287L74 207"/>
+    <path d="M210 178L256 104M210 198L294 129M210 245L326 167M210 303L345 227"/>
+  </g>
+  <g fill="#BCE478" opacity=".25">
+    <circle cx="146" cy="157" r="9"/><circle cx="282" cy="176" r="8"/><circle cx="103" cy="230" r="7"/><circle cx="316" cy="248" r="7"/>
+  </g>
+  <g fill="#48704C" font-family="monospace" font-size="8" opacity=".85">
+    <text x="22" y="28">FL-404-001</text>
+    <text x="22" y="42">FILIX VITREA</text>
+    <text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE / SPECIMEN SHEET</text>
+  </g>
+</svg>

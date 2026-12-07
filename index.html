@@ -166,6 +166,10 @@
               <div class="type-role-heading"><span>03</span><strong>Технические подписи</strong><small>CAPTIONS</small></div>
               <label class="field"><span>Гарнитура</span><select id="tech-font" data-state="techFontId"><option value="cormorant">Cormorant Garamond — антиква</option><option value="manrope">Manrope — гротеск</option><option value="plex" selected>IBM Plex Mono — моно</option></select></label>
               <label class="field"><span>Насыщенность</span><select id="tech-weight" data-state="techWeight"><option value="400" selected>Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option><option value="700">Bold / 700</option></select></label>
+              <div class="control-block tech-size-control">
+                <div class="control-heading"><label for="tech-size">Размер подписей</label><output id="tech-size-value">8 px</output></div>
+                <input id="tech-size" type="range" min="6" max="14" step="1" value="8" data-state="techSize">
+              </div>
             </section>
 
             <div class="type-text-inputs">

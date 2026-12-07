@@ -1,9 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
-<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none"><path d="M210 430C206 342 213 263 210 184"/>
-<path d="M210 310C151 311 111 276 120 225C173 219 207 259 210 310Z" fill="#48704C" fill-opacity=".6"/>
-<path d="M210 267C267 265 306 222 294 173C244 169 212 218 210 267Z" fill="#48704C" fill-opacity=".5"/>
-<path d="M210 186C173 151 174 99 210 66C246 99 248 151 210 186Z" fill="#BCE478" fill-opacity=".45" filter="url(#glow)"/>
-<path d="M210 186C170 168 145 135 155 102C190 111 209 143 210 186ZM210 186C250 168 275 135 265 102C230 111 211 143 210 186Z" fill="#D9F3A0" fill-opacity=".4"/>
-<path d="M210 430C173 445 155 460 143 477M210 430C245 445 264 460 278 477" stroke="#DCE8D2"/></g>
-<g fill="#BCE478" filter="url(#glow)"><circle cx="210" cy="111" r="8"/><circle cx="176" cy="132" r="4"/><circle cx="244" cy="132" r="4"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-003</text><text x="22" y="45">ORCHIS NOCTILUCA</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>
+  <defs>
+    <linearGradient id="leafMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BCE478" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#48704C" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#48704C" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="leafSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3F8ED" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#BCE478" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke="#DCE8D2" stroke-opacity=".30" stroke-width="1">
+    <circle cx="210" cy="245" r="165" stroke-dasharray="4 10"/>
+    <circle cx="210" cy="245" r="132"/>
+    <path d="M30 245h360M210 30v440M60 95l300 300M360 95L60 395" stroke-opacity=".12"/>
+  </g>
+
+  <g fill="none" stroke="#48704C" stroke-opacity=".2" stroke-width="1">
+    <path d="M116 412c27-38 63-58 94-61 29 5 61 26 92 61"/>
+    <path d="M145 438c18-33 37-50 59-55M276 438c-18-33-37-50-59-55"/>
+  </g>
+
+  <g stroke="#48704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M210 430C208 390 210 348 210 307C210 257 210 214 210 165"/>
+    <path d="M210 186C165 171 143 134 154 95C193 110 210 142 210 186Z" fill="url(#leafMain)" fill-opacity=".46"/>
+    <path d="M210 186C255 171 277 134 266 95C227 110 210 142 210 186Z" fill="url(#leafMain)" fill-opacity=".46"/>
+    <path d="M210 232C160 231 122 195 123 148C171 148 205 179 210 232Z" fill="url(#leafMain)" fill-opacity=".52"/>
+    <path d="M210 270C262 268 300 231 296 184C248 186 215 219 210 270Z" fill="url(#leafMain)" fill-opacity=".52"/>
+    <path d="M210 321C170 321 138 296 138 258C176 259 205 282 210 321Z" fill="url(#leafSoft)" fill-opacity=".48"/>
+    <path d="M210 146C177 113 180 75 210 52C240 75 244 113 210 146Z" fill="url(#leafSoft)" filter="url(#softGlow)"/>
+    <path d="M210 146C189 125 178 113 169 90C187 92 203 103 210 122C218 103 234 92 251 90C243 113 231 126 210 146Z" fill="#BCE478" fill-opacity=".55"/>
+    <path d="M210 430C176 443 156 459 142 478M210 430C244 443 263 460 278 478" stroke="#DCE8D2" stroke-opacity=".88"/>
+  </g>
+  <g stroke="#DCE8D2" stroke-width="1" fill="none" opacity=".75">
+    <path d="M210 147L169 92M210 147L251 92M210 186L154 97M210 186L266 97M210 232L123 150M210 270L295 186"/>
+  </g>
+  <g fill="#BCE478" filter="url(#softGlow)" opacity=".8">
+    <circle cx="210" cy="98" r="8"/><circle cx="190" cy="120" r="5"/><circle cx="230" cy="120" r="5"/>
+    <circle cx="170" cy="167" r="4"/><circle cx="250" cy="168" r="4"/>
+  </g>
+  <g fill="#48704C" font-family="monospace" font-size="8" opacity=".85">
+    <text x="22" y="28">FL-404-003</text>
+    <text x="22" y="42">ORCHIS NOCTILUCA</text>
+    <text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE / SPECIMEN SHEET</text>
+  </g>
+</svg>
