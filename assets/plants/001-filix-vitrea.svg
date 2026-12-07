@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none">
+<path d="M210 430C207 340 210 250 210 95"/>
+<path d="M210 340C140 355 78 318 78 255C145 231 196 277 210 340Z" fill="#48704C" fill-opacity=".24"/>
+<path d="M210 285C279 291 341 248 334 186C271 164 223 218 210 285Z" fill="#48704C" fill-opacity=".24"/>
+<path d="M210 220C148 217 113 172 137 113C198 118 226 170 210 220Z" fill="#48704C" fill-opacity=".22"/>
+<path d="M210 160C260 149 283 102 253 57C203 73 187 119 210 160Z" fill="#48704C" fill-opacity=".22"/>
+<path d="M210 340L83 259M210 285L331 191M210 220L141 119M210 160L251 62" stroke="#DCE8D2" stroke-opacity=".85"/>
+<path d="M210 430C170 442 158 459 150 475M210 430C240 442 258 459 267 475M210 430v49" stroke="#DCE8D2"/>
+</g><g fill="#DCE8D2" fill-opacity=".3"><circle cx="148" cy="289" r="8"/><circle cx="270" cy="235" r="7"/><circle cx="176" cy="166" r="6"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-001</text><text x="22" y="45">FILIX VITREA</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>

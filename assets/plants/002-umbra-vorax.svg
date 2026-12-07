@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B9A5E7"/><stop offset="1" stop-color="#6743B5"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#B9A5E7" stroke-width="2" fill="none"><path d="M210 425C209 345 213 270 210 188"/>
+<path d="M210 235C147 233 115 189 132 137C190 139 218 181 210 235Z" fill="#6743B5" fill-opacity=".6"/>
+<path d="M211 274C274 272 314 225 294 172C239 177 210 218 211 274Z" fill="#6743B5" fill-opacity=".5"/>
+<path d="M210 187C164 157 160 109 201 76C239 111 239 156 210 187Z" fill="#242033" stroke="#B9A5E7"/>
+<path d="M210 188C184 144 190 96 211 65C235 99 240 147 210 188Z" fill="#6743B5" fill-opacity=".55" stroke="#B9A5E7"/>
+<path d="M210 425C173 443 154 459 143 475M210 425C243 445 266 461 277 475" stroke="#DCE8D2"/>
+</g><circle cx="211" cy="145" r="19" fill="#171521" stroke="#B9A5E7" stroke-width="2"/><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-002</text><text x="22" y="45">UMBRA VORAX</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>

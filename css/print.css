@@ -1,0 +1,22 @@
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff!important;color:#21382A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .app-shell,.toast,.storage-notice{display:none!important}
+  .print-sheet{display:block!important;font-family:Arial,sans-serif;color:#21382A}
+  .print-cover{padding:22mm 0 15mm;border-bottom:1px solid #AEB9A9;margin-bottom:12mm}
+  .print-cover h1{font:700 34pt Arial,sans-serif;letter-spacing:-2px;margin:0 0 5mm}
+  .print-cover p{font:italic 18pt Georgia,serif;margin:0}
+  .print-meta{font:7pt monospace;letter-spacing:1px;margin-top:12mm;color:#61765B}
+  .print-section{page-break-inside:avoid;margin:0 0 10mm}
+  .print-section h2{font:700 16pt Arial,sans-serif;border-bottom:1px solid #CBD3C6;padding-bottom:3mm;margin:0 0 4mm}
+  .print-section p,.print-section li{font:9pt/1.5 Arial,sans-serif}
+  .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .print-swatch-row{display:flex;gap:3mm;margin:3mm 0}
+  .print-swatch{height:13mm;flex:1;border:1px solid rgba(0,0,0,.12)}
+  .print-assets{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+  .print-assets img{width:100%;display:block}
+  .print-poster,.print-social{border:1px solid #CCD3C8;padding:5mm;min-height:90mm;background:#F1F0E7}
+  .print-poster h3,.print-social h3{font:700 19pt Arial,sans-serif;margin:0 0 4mm}
+  .print-small{font:6pt monospace;letter-spacing:.7px}
+  .print-foot{border-top:1px solid #CBD3C6;padding-top:3mm;margin-top:8mm;font:6pt monospace;color:#71806F}
+}

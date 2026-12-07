@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f0e7">
+  <meta name="description" content="FLORA 404 — интерактивный архив невозможной флоры.">
+  <title>FLORA 404 — Архив невозможной флоры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="#brand" aria-label="FLORA 404 — на главную" data-page-link="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"></circle><path d="M26 42V11M26 27C12 28 11 15 20 15c4 0 6 5 6 12ZM26 22c14 0 15-13 6-13-4 0-6 5-6 13ZM26 35c10 2 13-7 7-9-4-1-7 4-7 9Z"></path><path d="M6 26h6m28 0h6M26 4v6m0 32v6"></path></svg>
+        </span>
+        <span><strong>FLORA <i>404</i></strong><small>BOTANICAL ANOMALY ARCHIVE</small></span>
+      </a>
+
+      <div class="side-label">РАЗДЕЛЫ АРХИВА</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="brand"><span class="nav-number">01</span><span>Бренд</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="color"><span class="nav-number">02</span><span>Цвет</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="type"><span class="nav-number">03</span><span>Типографика</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="application"><span class="nav-number">04</span><span>Применение</span><span class="nav-arrow">↗</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="archive-status"><span class="status-dot"></span><span>АРХИВ ДОСТУПЕН</span></div>
+        <p>Все изменения сохраняются<br>в текущем браузере.</p>
+        <button class="text-button" id="reset-button" type="button">↺ Сбросить настройки</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>FLORA 404</span><span class="crumb-slash">/</span><span id="current-crumb">БРЕНД</span></div>
+        <div class="topbar-right"><span class="mono-label">FIELD NOTES&nbsp; / &nbsp;№ 004</span><span class="topbar-line"></span><span class="live-indicator">LIVE PREVIEW</span></div>
+      </header>
+
+      <div class="storage-notice" id="storage-notice" role="status" hidden></div>
+
+      <!-- 01 BRAND -->
+      <section class="page-section active" id="page-brand" data-section="brand">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow"><span>01</span> / ИДЕНТИФИКАЦИЯ</p>
+            <h1>Сначала — <em>обнаружение.</em></h1>
+            <p class="intro">Задайте параметры архива. Название и слоган появятся во всех фирменных материалах.</p>
+          </div>
+          <div class="heading-stamp"><span>ARCHIVE</span><strong>404</strong><small>ENTRY / 001</small></div>
+        </div>
+
+        <div class="brand-hero">
+          <div class="hero-copy">
+            <div class="micro-label"><span class="micro-dot"></span> INDEPENDENT BOTANICAL RESEARCH</div>
+            <div class="hero-title" id="hero-brand-name">FLORA <span>404</span></div>
+            <p class="hero-slogan" id="hero-brand-slogan">Архив невозможной флоры</p>
+            <div class="hero-bottom"><span>НЕИЗВЕСТНОЕ ТОЖЕ РАСТЁТ</span><span>51°30'26.4"N / 00°07'39.0"W</span></div>
+          </div>
+          <div class="hero-art">
+            <span class="art-index">SPECIMEN / 006</span>
+            <img src="assets/plants/006-flora-nullis.svg" alt="Научная иллюстрация вымышленного растения Flora nullis">
+            <span class="art-caption">FLORA NULLIS<br>STATUS: UNRESOLVED</span>
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <div class="section-intro">
+            <p class="eyebrow">01.1 / БРИФ</p>
+            <h2>Паспорт<br><em>проекта</em></h2>
+            <p>Опишите, что представляет собой бренд. Эти сведения войдут в итоговый брендбук.</p>
+            <div class="note-card"><span class="note-icon">✳</span><p>Представьте, что FLORA 404 — реальная исследовательская организация. Пишите так, будто её архив уже существует.</p></div>
+          </div>
+          <div class="form-panel">
+            <div class="field-row">
+              <label class="field"><span>Название бренда <b>*</b></span><input id="field-name" data-state="name" maxlength="42" value="FLORA 404"><small class="field-error" id="error-name"></small></label>
+              <label class="field"><span>Слоган <b>*</b></span><input id="field-slogan" data-state="slogan" maxlength="90" value="Архив невозможной флоры"><small class="field-error" id="error-slogan"></small></label>
+            </div>
+            <label class="field"><span>Целевая аудитория</span><textarea id="field-audience" data-state="audience" rows="2">Любители науки, фантастики, ботаники и экспериментального дизайна.</textarea></label>
+            <label class="field"><span>Цель проекта</span><textarea id="field-goal" data-state="goal" rows="2">Исследование и каталогизация несуществующих растений и аномальных форм жизни.</textarea></label>
+            <label class="field"><span>Характер бренда</span><input id="field-character" data-state="character" value="Научный, загадочный, экспериментальный"></label>
+            <div class="form-foot"><span class="required-note"><b>*</b> Обязательные поля</span><span class="saved-inline" id="saved-inline">● Черновик сохранён</span></div>
+          </div>
+        </div>
+
+        <div class="manifesto-strip">
+          <span class="eyebrow">MANIFESTO / 404</span>
+          <p>«Мы исследуем то, чего не существует.<br><em>И документируем то, что невозможно объяснить.</em>»</p>
+          <span class="manifesto-index">FL—404—001</span>
+        </div>
+        <div class="page-footer"><span>FLORA 404 / BRAND IDENTITY</span><button class="next-button" data-go="color">Перейти к цвету <b>↗</b></button></div>
+      </section>
+
+      <!-- 02 COLOR -->
+      <section class="page-section" id="page-color" data-section="color" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow"><span>02</span> / ХРОМАТИЧЕСКАЯ СИСТЕМА</p><h1>Цвет — это <em>среда.</em></h1><p class="intro">Три режима архива. Выберите палитру, чтобы изменить оформление примеров и макетов.</p></div>
+          <div class="heading-stamp"><span>CHROMA</span><strong>03</strong><small>COLOR INDEX</small></div>
+        </div>
+        <div class="palette-list" id="palette-list">
+          <button class="palette-card selected" data-palette="herbarium" type="button">
+            <div class="palette-card-top"><span class="palette-num">01 / PRIMARY</span><span class="selected-mark">✓ ВЫБРАНО</span></div>
+            <div class="swatch-row"><i style="background:#F1F0E7"></i><i style="background:#21382A"></i><i style="background:#48704C"></i><i style="background:#D5DDCB"></i></div>
+            <div class="palette-card-bottom"><strong>Гербарий</strong><span>Классический ботанический архив</span></div>
+          </button>
+          <button class="palette-card" data-palette="bioluminescence" type="button">
+            <div class="palette-card-top"><span class="palette-num">02 / NIGHT MODE</span><span class="selected-mark">ВЫБРАТЬ</span></div>
+            <div class="swatch-row"><i style="background:#14221C"></i><i style="background:#EDF3E7"></i><i style="background:#BCE478"></i><i style="background:#293E33"></i></div>
+            <div class="palette-card-bottom"><strong>Биолюминесценция</strong><span>Ночная лаборатория и светящиеся виды</span></div>
+          </button>
+          <button class="palette-card" data-palette="anomaly" type="button">
+            <div class="palette-card-top"><span class="palette-num">03 / DIGITAL ERROR</span><span class="selected-mark">ВЫБРАТЬ</span></div>
+            <div class="swatch-row"><i style="background:#EFEDF4"></i><i style="background:#242033"></i><i style="background:#6743B5"></i><i style="background:#DCD3EE"></i></div>
+            <div class="palette-card-bottom"><strong>Аномалия</strong><span>Цифровой сбой в системе классификации</span></div>
+          </button>
+        </div>
+        <div class="section-grid color-lower">
+          <div class="section-intro"><p class="eyebrow">02.1 / ПРИМЕНЕНИЕ</p><h2>Проверка<br><em>сочетаний</em></h2><p>Посмотрите, как выбранные цвета работают вместе. Коды можно скопировать.</p></div>
+          <div class="palette-detail">
+            <div class="palette-preview" id="palette-preview">
+              <span class="micro-label">ARCHIVE ENTRY / 006</span><h2>Невозможное<br><em>тоже растёт.</em></h2><p>Образец FL-404-006 зарегистрирован и передан на исследование.</p><button type="button">Открыть архив ↗</button><span class="preview-foot">FLORA 404 · BOTANICAL ANOMALY ARCHIVE</span>
+            </div>
+            <div class="color-values" id="color-values"></div>
+            <div class="contrast-line" id="contrast-line" role="status"></div>
+          </div>
+        </div>
+        <div class="page-footer"><span>COLOR SYSTEM / 03 PALETTES</span><button class="next-button" data-go="type">Перейти к типографике <b>↗</b></button></div>
+      </section>
+
+      <!-- 03 TYPOGRAPHY -->
+      <section class="page-section" id="page-type" data-section="type" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow"><span>03</span> / ТИПОГРАФИЧЕСКАЯ СИСТЕМА</p><h1>Форма <em>звучания.</em></h1><p class="intro">Настройте характер текста. Изменения применяются к демонстрационным материалам и макетам.</p></div>
+          <div class="heading-stamp"><span>TYPE</span><strong>Aa</strong><small>SPECIMEN / FONT</small></div>
+        </div>
+        <div class="type-layout">
+          <div class="type-controls">
+            <label class="field"><span>Гарнитура</span><select id="font-select" data-state="fontId"><option value="cormorant">Cormorant Garamond — антиква</option><option value="manrope">Manrope — гротеск</option><option value="plex">IBM Plex Mono — моно</option></select></label>
+            <div class="control-block"><div class="control-heading"><label for="font-size">Размер текста</label><output id="font-size-value">32 px</output></div><input id="font-size" type="range" min="18" max="56" step="1" value="32" data-state="fontSize"></div>
+            <label class="field"><span>Насыщенность</span><select id="font-weight" data-state="fontWeight"><option value="400">Regular / 400</option><option value="500">Medium / 500</option><option value="600">Semibold / 600</option><option value="700">Bold / 700</option></select></label>
+            <label class="field"><span>Текст для пробы</span><textarea id="preview-text" data-state="previewText" rows="3">Невозможное тоже растёт.</textarea></label>
+            <div class="font-specimen-list">
+              <div><span>01</span><strong class="font-cormorant">Ag</strong><small>CORMORANT GARAMOND</small></div>
+              <div><span>02</span><strong class="font-manrope">Ag</strong><small>MANROPE</small></div>
+              <div><span>03</span><strong class="font-plex">Ag</strong><small>IBM PLEX MONO</small></div>
+            </div>
+          </div>
+          <div class="type-preview-panel">
+            <div class="type-preview-head"><span>LIVE TYPE SPECIMEN</span><span>RU / EN / 001</span></div>
+            <div class="type-preview-main" id="type-preview-main">Невозможное тоже растёт.</div>
+            <div class="type-preview-meta"><span>FLORA 404</span><span>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ</span><span>0123456789</span></div>
+            <div class="type-preview-bottom"><span>THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG</span><span>КИРИЛЛИЦА / LATIN</span></div>
+          </div>
+        </div>
+        <div class="type-note"><span>✳</span><p>В итоговом стиле рекомендуется использовать Cormorant Garamond для выразительных заголовков, Manrope для интерфейса и IBM Plex Mono для индексов и технических подписей.</p></div>
+        <div class="page-footer"><span>TYPOGRAPHY / 03 TYPEFACES</span><button class="next-button" data-go="application">Перейти к макетам <b>↗</b></button></div>
+      </section>
+
+      <!-- 04 APPLICATION -->
+      <section class="page-section" id="page-application" data-section="application" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow"><span>04</span> / ПРИМЕНЕНИЕ</p><h1>Архив выходит <em>в мир.</em></h1><p class="intro">Проверьте фирменную систему на двух носителях. Выбранные параметры автоматически применяются к обоим макетам.</p></div>
+          <div class="heading-stamp"><span>OUTPUT</span><strong>02</strong><small>BRAND ASSETS</small></div>
+        </div>
+        <div class="application-toolbar">
+          <div><span class="toolbar-label">КОМПОЗИЦИЯ</span><div class="segmented-control"><button class="segment active" data-layout="herbarium" type="button">A / Гербарий</button><button class="segment" data-layout="dossier" type="button">B / Досье</button></div></div>
+          <div><label class="toolbar-label" for="specimen-select">ОБРАЗЕЦ</label><select id="specimen-select" data-state="specimenId"><option value="006">006 / Flora nullis</option><option value="001">001 / Filix vitrea</option><option value="002">002 / Umbra vorax</option><option value="003">003 / Orchis noctiluca</option><option value="004">004 / Radix levitas</option><option value="005">005 / Folium infinitum</option></select></div>
+        </div>
+        <div class="mockup-grid">
+          <article class="mockup-wrap"><div class="mockup-caption"><span>01 / POSTER</span><span>420 × 594 MM · A3</span></div><div class="poster-mockup" id="poster-mockup"></div></article>
+          <article class="mockup-wrap"><div class="mockup-caption"><span>02 / SOCIAL CARD</span><span>1080 × 1080 PX · 1:1</span></div><div class="social-mockup" id="social-mockup"></div></article>
+        </div>
+        <div class="final-panel">
+          <div><p class="eyebrow">FINAL DOCUMENT / PDF</p><h2>Соберите<br><em>брендбук.</em></h2><p>Итоговый документ включает бриф, цветовую систему, типографику, постер и карточку. В печатной версии элементы управления будут скрыты.</p><span class="local-note">Настройки хранятся только в этом браузере и не передаются по ссылке.</span></div>
+          <div class="final-actions"><div class="final-stat"><strong>04</strong><span>РАЗДЕЛА</span></div><div class="final-stat"><strong>03</strong><span>ПАЛИТРЫ</span></div><div class="final-stat"><strong>02</strong><span>МАКЕТА</span></div><button id="print-button" class="primary-button" type="button">Печать / сохранить PDF <b>↗</b></button></div>
+        </div>
+        <div class="page-footer"><span>APPLICATION / BRAND OUTPUT</span><button class="next-button" data-go="brand">Вернуться к началу <b>↗</b></button></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

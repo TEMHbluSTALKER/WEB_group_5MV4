@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none"><path d="M210 430C210 340 210 260 210 120"/>
+<path d="M210 340C153 334 118 297 124 250C176 245 206 285 210 340Z" fill="#48704C" fill-opacity=".55"/>
+<path d="M210 292C268 290 300 252 293 207C242 203 213 245 210 292Z" fill="#48704C" fill-opacity=".55"/>
+<path d="M210 239C160 226 146 187 167 149C211 161 230 199 210 239Z" fill="#48704C" fill-opacity=".55"/>
+<path d="M210 190C258 176 272 138 246 102C206 117 193 154 210 190Z" fill="#48704C" fill-opacity=".55"/>
+<path d="M210 340L127 254M210 292L290 211M210 239L171 153M210 190L245 106"/>
+<path d="M210 430C178 444 162 459 151 480M210 430C245 444 260 461 272 480"/></g>
+<g fill="none" stroke="#DCE8D2" stroke-width="1.2"><path d="M210 120c-28-30-28-53 0-75 28 22 28 45 0 75z"/><path d="M210 120c-15-17-15-30 0-43 15 13 15 26 0 43z"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-005</text><text x="22" y="45">FOLIUM INFINITUM</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>

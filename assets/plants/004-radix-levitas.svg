@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none"><path d="M210 65C210 140 210 240 210 425"/>
+<path d="M210 190C154 184 118 144 135 94C185 100 213 140 210 190Z" fill="#48704C" fill-opacity=".6"/>
+<path d="M210 252C270 243 304 198 281 150C232 158 207 201 210 252Z" fill="#48704C" fill-opacity=".6"/>
+<path d="M210 315C157 307 126 274 137 232C183 232 209 267 210 315Z" fill="#48704C" fill-opacity=".55"/>
+<path d="M210 425C176 439 157 459 151 479M210 425C238 438 259 460 270 478M210 425C206 455 207 466 210 482" stroke-dasharray="4 6"/>
+<path d="M210 190L139 99M210 252L280 155M210 315L142 237" stroke="#DCE8D2" stroke-opacity=".8"/></g>
+<g fill="none" stroke="#DCE8D2" stroke-dasharray="3 7"><ellipse cx="210" cy="250" rx="120" ry="175"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-004</text><text x="22" y="45">RADIX LEVITAS</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>

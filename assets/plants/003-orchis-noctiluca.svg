@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BCE478"/><stop offset="1" stop-color="#48704C"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#DCE8D2" stroke-opacity=".55" stroke-width="1"><circle cx="210" cy="240" r="175" stroke-dasharray="3 9"/><circle cx="210" cy="240" r="145"/><path d="M20 240h380M210 20v460M45 75l330 330M375 75L45 405" stroke-opacity=".2"/></g><g stroke="#BCE478" stroke-width="2" fill="none"><path d="M210 430C206 342 213 263 210 184"/>
+<path d="M210 310C151 311 111 276 120 225C173 219 207 259 210 310Z" fill="#48704C" fill-opacity=".6"/>
+<path d="M210 267C267 265 306 222 294 173C244 169 212 218 210 267Z" fill="#48704C" fill-opacity=".5"/>
+<path d="M210 186C173 151 174 99 210 66C246 99 248 151 210 186Z" fill="#BCE478" fill-opacity=".45" filter="url(#glow)"/>
+<path d="M210 186C170 168 145 135 155 102C190 111 209 143 210 186ZM210 186C250 168 275 135 265 102C230 111 211 143 210 186Z" fill="#D9F3A0" fill-opacity=".4"/>
+<path d="M210 430C173 445 155 460 143 477M210 430C245 445 264 460 278 477" stroke="#DCE8D2"/></g>
+<g fill="#BCE478" filter="url(#glow)"><circle cx="210" cy="111" r="8"/><circle cx="176" cy="132" r="4"/><circle cx="244" cy="132" r="4"/></g><g fill="#DCE8D2" font-family="monospace" font-size="9" opacity=".8"><text x="22" y="30">FL-404-003</text><text x="22" y="45">ORCHIS NOCTILUCA</text><text x="22" y="480">FLORA 404 / BOTANICAL ARCHIVE</text></g></svg>
