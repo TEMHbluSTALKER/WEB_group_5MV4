@@ -184,7 +184,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .toast.show{opacity:1;transform:translateY(0)}
 .print-sheet{display:none}
 @media(max-width:1050px){.main-area{padding:0 28px 35px}.app-shell{grid-template-columns:220px minmax(0,1fr)}.section-grid{gap:30px}.type-layout{grid-template-columns:270px minmax(0,1fr)}}
-@media(max-width:760px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:16px 18px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand-lockup{padding:0 0 13px}.brand-mark,.brand-mark svg{width:34px;height:34px}.main-nav{display:flex;overflow-x:auto;gap:5px}.nav-item{flex:1;min-width:max-content;grid-template-columns:22px auto;padding:10px 11px}.nav-arrow{display:none}.side-label,.sidebar-bottom{display:none}.main-area{padding:0 18px 28px}.topbar{height:50px;margin-bottom:28px}.topbar-right .mono-label,.topbar-line{display:none}.page-heading{margin-bottom:22px}.heading-stamp{width:72px;height:72px}.heading-stamp strong{font-size:27px}.brand-hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:25px 22px 20px;min-height:230px}.hero-title{font-size:clamp(42px,12vw,70px)}.hero-slogan{font-size:22px}.hero-bottom{margin-top:26px;font-size:7px}.hero-art{min-height:235px}.hero-art img{height:215px}.section-grid,.type-layout,.final-panel{grid-template-columns:1fr;gap:22px}.section-intro h2{font-size:31px}.section-intro>p:not(.eyebrow){max-width:520px}.note-card{margin-top:14px}.form-panel{padding:19px}.field-row{grid-template-columns:1fr}.palette-list{grid-template-columns:1fr;gap:10px;margin-bottom:38px}.palette-card{padding:12px}.swatch-row{height:54px;margin:10px 0}.color-lower{margin-bottom:36px}.type-preview-panel{min-height:310px;padding:22px}.application-toolbar{align-items:stretch;flex-direction:column}.toolbar select{min-width:0;width:100%}.mockup-grid{grid-template-columns:1fr;gap:26px}.poster-mockup{width:min(100%,360px)}.social-mockup{width:min(100%,360px)}.mock-title{font-size:clamp(27px,8vw,var(--mock-size))}.mock-slogan{font-size:14px}.final-panel{padding:25px 22px}.final-actions{grid-template-columns:repeat(3,1fr)}.manifesto-index{display:none}}
+@media(max-width:760px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:16px 18px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand-lockup{padding:0 0 13px}.brand-mark,.brand-mark svg{width:34px;height:34px}.main-nav{display:flex;overflow-x:auto;gap:5px}.nav-item{flex:1;min-width:max-content;grid-template-columns:22px auto;padding:10px 11px}.nav-arrow{display:none}.side-label,.sidebar-bottom{display:none}.main-area{padding:0 18px 28px}.topbar{height:50px;margin-bottom:28px}.topbar-right .mono-label,.topbar-line{display:none}.page-heading{margin-bottom:22px}.heading-stamp{width:72px;height:72px}.heading-stamp strong{font-size:27px}.brand-hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:25px 22px 20px;min-height:230px}.hero-title{font-size:clamp(42px,12vw,70px)}.hero-slogan{font-size:22px}.hero-bottom{margin-top:26px;font-size:7px}.hero-art{min-height:235px}.hero-art img{height:215px;width:min(78%,290px)}.section-grid,.type-layout,.final-panel{grid-template-columns:1fr;gap:22px}.section-intro h2{font-size:31px}.section-intro>p:not(.eyebrow){max-width:520px}.note-card{margin-top:14px}.form-panel{padding:19px}.field-row{grid-template-columns:1fr}.palette-list{grid-template-columns:1fr;gap:10px;margin-bottom:38px}.palette-card{padding:12px}.swatch-row{height:54px;margin:10px 0}.color-lower{margin-bottom:36px}.type-preview-panel{min-height:310px;padding:22px}.application-toolbar{align-items:stretch;flex-direction:column}.toolbar select{min-width:0;width:100%}.mockup-grid{grid-template-columns:1fr;gap:26px}.poster-mockup{width:min(100%,360px)}.social-mockup{width:min(100%,360px)}.mock-title{font-size:clamp(27px,8vw,var(--mock-size))}.mock-slogan{font-size:14px}.final-panel{padding:25px 22px}.final-actions{grid-template-columns:repeat(3,1fr)}.manifesto-index{display:none}}
 @media(max-width:420px){h1{font-size:39px}.heading-stamp{display:none}.topbar-right{gap:6px}.live-indicator{font-size:7px}.hero-title{font-size:42px}.hero-bottom span:last-child{display:none}.form-foot{flex-direction:column}.color-values{grid-template-columns:repeat(2,1fr)}.type-preview-meta{font-size:7px}.type-preview-bottom{font-size:6px}.segmented-control{width:100%}.segment{flex:1;padding:8px 7px;font-size:9px}.page-footer{gap:10px}.page-footer>span{font-size:7px}}
 
 
@@ -351,3 +351,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .type-specimen-panel .type-preview-head{font-size:var(--spec-tech-size,8px)}
 .type-specimen-panel .type-preview-bottom{font-size:calc(var(--spec-tech-size,8px) * .875)}
 .type-specimen-panel .type-preview-meta{font-size:var(--spec-tech-size,8px)}
+
+
+/* Selected botanical illustrations: preserve their original paper and pigment colors. */
+.hero-art{
+  background:#FBF0E2;
+}
+.hero-art:before,.hero-art:after{
+  border-color:rgba(72,112,76,.18);
+}
+.hero-art img{
+  width:min(88%,340px);
+  height:300px;
+  filter:drop-shadow(0 8px 12px rgba(58,48,35,.10));
+}
+.art-index,.art-caption{
+  color:#68745F;
+}
+.mock-plant{
+  filter:none;
+}

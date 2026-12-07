@@ -38,12 +38,12 @@ export const FONTS = {
 };
 
 export const SPECIMENS = {
-  "001": { id:"001", name:"Стеклянный папоротник", latin:"Filix vitrea", status:"CLASSIFIED", property:"Прозрачные листья преломляют солнечный свет.", file:"assets/plants/001-filix-vitrea.svg" },
-  "002": { id:"002", name:"Поглотитель света", latin:"Umbra vorax", status:"UNDER OBSERVATION", property:"Цветок поглощает свет и создаёт область полумрака.", file:"assets/plants/002-umbra-vorax.svg" },
-  "003": { id:"003", name:"Люминесцентная орхидея", latin:"Orchis noctiluca", status:"ACTIVE", property:"Излучает свет при снижении температуры.", file:"assets/plants/003-orchis-noctiluca.svg" },
-  "004": { id:"004", name:"Невесомник", latin:"Radix levitas", status:"UNRESOLVED", property:"Корневая система развивается в воздухе.", file:"assets/plants/004-radix-levitas.svg" },
-  "005": { id:"005", name:"Бесконечный лист", latin:"Folium infinitum", status:"RECURSIVE", property:"Каждый лист повторяет структуру всего организма.", file:"assets/plants/005-folium-infinitum.svg" },
-  "006": { id:"006", name:"Флора нулевого типа", latin:"Flora nullis", status:"UNKNOWN", property:"Нестабильный организм, отдельные части которого периодически исчезают.", file:"assets/plants/006-flora-nullis.svg" }
+  "001": { id:"001", name:"Стеклянный папоротник", latin:"Filix vitrea", status:"CLASSIFIED", property:"Прозрачные листья преломляют солнечный свет.", file:"assets/plants/001-filix-vitrea.webp" },
+  "002": { id:"002", name:"Поглотитель света", latin:"Umbra vorax", status:"UNDER OBSERVATION", property:"Цветок поглощает свет и создаёт область полумрака.", file:"assets/plants/002-umbra-vorax.webp" },
+  "003": { id:"003", name:"Люминесцентная орхидея", latin:"Orchis noctiluca", status:"ACTIVE", property:"Излучает свет при снижении температуры.", file:"assets/plants/003-orchis-noctiluca.webp" },
+  "004": { id:"004", name:"Невесомник", latin:"Radix levitas", status:"UNRESOLVED", property:"Корневая система развивается в воздухе.", file:"assets/plants/004-radix-levitas.webp" },
+  "005": { id:"005", name:"Бесконечный лист", latin:"Folium infinitum", status:"RECURSIVE", property:"Каждый лист повторяет структуру всего организма.", file:"assets/plants/005-folium-infinitum.webp" },
+  "006": { id:"006", name:"Флора нулевого типа", latin:"Flora nullis", status:"UNKNOWN", property:"Нестабильный организм, отдельные части которого периодически исчезают.", file:"assets/plants/006-flora-nullis.webp" }
 };
 
 export const DEFAULT_STATE = {
