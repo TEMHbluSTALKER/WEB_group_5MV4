@@ -1,6 +1,6 @@
 export const PALETTES = {
   herbarium: {
-    id:"herbarium", name:"Гербарий", role:"Основная",
+    id:"herbarium", name:"Зимние ягоды", role:"Основная",
     bg:"#C2DCF1", ink:"#000428", accent:"#8E0C45", soft:"#73B1FE", accentText:"#FFFFFF",
     surface:"#F6FAFD", surface2:"#DCEBFA", surface3:"#D5E7F7", surface4:"#FBFDFF",
     muted:"#465A76", line:"#B3CDE3", hover:"#D9EAF8",
