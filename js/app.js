@@ -74,9 +74,13 @@ function updateBrand(){
 function renderPaletteCards(){
   $$(".palette-card").forEach(card=>{
     const selected=card.dataset.palette===state.paletteId;
+    const palette=PALETTES[card.dataset.palette];
     card.classList.toggle("selected",selected);
     $(".selected-mark",card).textContent=selected?"✓ ВЫБРАНО":"ВЫБРАТЬ";
     card.setAttribute("aria-pressed",String(selected));
+    if(palette?.swatches){
+      $(".swatch-row",card).innerHTML=palette.swatches.map(hex=>`<i style="background:${hex}"></i>`).join("");
+    }
   });
   const p=currentPalette();
   const preview=$("#palette-preview");
@@ -84,9 +88,11 @@ function renderPaletteCards(){
   preview.style.setProperty("--preview-ink",p.ink);
   preview.style.setProperty("--preview-accent",p.accent);
   preview.style.setProperty("--preview-button-text",p.accentText);
-  $("#color-values").innerHTML=[
-    ["Фон",p.bg],["Текст",p.ink],["Акцент",p.accent],["Доп.",p.soft]
-  ].map(([label,hex])=>`<div class="color-value"><div class="color-chip" style="background:${hex}"></div><strong>${hex}</strong><span>${label}</span><button class="copy-hex" type="button" data-copy="${hex}">Копировать</button></div>`).join("");
+  const swatches=p.swatches
+    ? p.swatches.map((hex,index)=>[p.swatchLabels?.[index] || `Цвет ${index+1}`,hex])
+    : [["Фон",p.bg],["Текст",p.ink],["Акцент",p.accent],["Доп.",p.soft]];
+  $("#color-values").innerHTML=swatches
+    .map(([label,hex])=>`<div class="color-value"><div class="color-chip" style="background:${hex}"></div><strong>${hex}</strong><span>${label}</span><button class="copy-hex" type="button" data-copy="${hex}">Копировать</button></div>`).join("");
   const ratio=contrastRatio(p.ink,p.bg).toFixed(2);
   const accentRatio=contrastRatio(p.accentText,p.accent).toFixed(2);
   $("#contrast-line").textContent=`Контраст основного текста: ${ratio}:1 · Контраст текста на акцентной кнопке: ${accentRatio}:1. Значения рассчитаны по формуле WCAG.`;
@@ -145,7 +151,9 @@ function renderPrintSheet(){
   const p=currentPalette(), headingFont=fontFor("heading"), bodyFont=fontFor("body"), techFont=fontFor("tech"), s=currentSpecimen();
   const name=escapeHTML(state.name), slogan=escapeHTML(state.slogan);
   const safe=(v)=>escapeHTML(v||"—");
-  const swatches=[["Фон",p.bg],["Текст",p.ink],["Акцент",p.accent],["Дополнительный",p.soft]];
+  const swatches=p.swatches
+    ? p.swatches.map((hex,index)=>[p.swatchLabels?.[index] || `Цвет ${index+1}`,hex])
+    : [["Фон",p.bg],["Текст",p.ink],["Акцент",p.accent],["Дополнительный",p.soft]];
   $("#print-sheet").innerHTML=`
     <div class="print-cover"><div class="print-meta">BOTANICAL ANOMALY ARCHIVE / BRAND GUIDELINES / 2026</div><h1>${name}</h1><p>${slogan}</p><div class="print-meta">FL—404—${s.id} &nbsp; / &nbsp; SPECIMEN ${s.id}</div></div>
     <section class="print-section"><h2>01 / Бриф бренда</h2><p><b>Аудитория:</b> ${safe(state.audience)}</p><p><b>Цель:</b> ${safe(state.goal)}</p><p><b>Характер:</b> ${safe(state.character)}</p></section>

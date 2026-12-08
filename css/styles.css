@@ -397,3 +397,70 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   left:46%;
   top:37%;
 }
+
+
+/* Stronger section navigation: visible, accessible calls to action. */
+.page-footer{
+  gap:18px;
+  padding-top:20px;
+}
+.next-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  min-height:46px;
+  padding:8px 12px 8px 17px;
+  border:1px solid var(--accent);
+  border-radius:3px;
+  background:var(--accent);
+  color:var(--accent-text);
+  font:500 11px var(--mono);
+  letter-spacing:.015em;
+  line-height:1.35;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.next-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.next-button:active{
+  transform:translateY(0);
+  box-shadow:none;
+}
+.next-button b{
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  margin:0;
+  border:1px solid color-mix(in srgb,var(--accent-text) 58%,transparent);
+  border-radius:50%;
+  color:inherit;
+  font-size:14px;
+  font-weight:400;
+}
+.palette-card[data-palette="herbarium"] .swatch-row{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.color-values{
+  grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+}
+@media(max-width:760px){
+  .page-footer{
+    align-items:stretch;
+    flex-direction:column;
+  }
+  .next-button{
+    width:100%;
+    justify-content:space-between;
+    min-height:48px;
+  }
+}
+@media(max-width:420px){
+  .color-values{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}

@@ -1,13 +1,15 @@
 export const PALETTES = {
   herbarium: {
     id:"herbarium", name:"Гербарий", role:"Основная",
-    bg:"#F1F0E7", ink:"#21382A", accent:"#48704C", soft:"#D5DDCB", accentText:"#FFFFFF",
-    surface:"#F8F7F0", surface2:"#E8EADF", surface3:"#E5E9DE", surface4:"#FBFAF5",
-    muted:"#778174", line:"#D9DDD1", hover:"#DFE4D8",
-    inverseBg:"#20372A", inverseBg2:"#3B5942", inverseText:"#F1F0E7",
-    inverseMuted:"#B5C4AC", inverseSoft:"#C0CDBA", inverseAccent:"#BCE478",
-    inverseLine:"#526653", inverseAccentText:"#1F3427", plantFilter:"none",
-    description:"Классический ботанический архив"
+    bg:"#C2DCF1", ink:"#000428", accent:"#8E0C45", soft:"#73B1FE", accentText:"#FFFFFF",
+    surface:"#F6FAFD", surface2:"#DCEBFA", surface3:"#D5E7F7", surface4:"#FBFDFF",
+    muted:"#465A76", line:"#B3CDE3", hover:"#D9EAF8",
+    inverseBg:"#000428", inverseBg2:"#4D061C", inverseText:"#F6FAFD",
+    inverseMuted:"#C2DCF1", inverseSoft:"#C2DCF1", inverseAccent:"#73B1FE",
+    inverseLine:"#42516F", inverseAccentText:"#000428", plantFilter:"none",
+    swatches:["#4D061C","#8E0C45","#C2DCF1","#73B1FE","#000428"],
+    swatchLabels:["Тёмный бордовый","Ягодный","Ледяной","Голубой","Полночь"],
+    description:"Ягодные оттенки на холодном голубом фоне"
   },
   bioluminescence: {
     id:"bioluminescence", name:"Биолюминесценция", role:"Ночная",
