@@ -29,6 +29,7 @@
         <button class="nav-item" data-page="color"><span class="nav-number">02</span><span>Цвет</span><span class="nav-arrow">↗</span></button>
         <button class="nav-item" data-page="type"><span class="nav-number">03</span><span>Типографика</span><span class="nav-arrow">↗</span></button>
         <button class="nav-item" data-page="application"><span class="nav-number">04</span><span>Применение</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="brandbook"><span class="nav-number">05</span><span>Итоговый брендбук</span><span class="nav-arrow">↗</span></button>
       </nav>
 
       <div class="sidebar-bottom">
@@ -229,10 +230,43 @@
           <article class="mockup-wrap"><div class="mockup-caption"><span>02 / SOCIAL CARD</span><span>1080 × 1080 PX · 1:1</span></div><div class="social-mockup" id="social-mockup"></div></article>
         </div>
         <div class="final-panel">
-          <div><p class="eyebrow">FINAL DOCUMENT / PDF</p><h2>Соберите<br><em>брендбук.</em></h2><p>Итоговый документ включает бриф, цветовую систему, типографику, постер и карточку. В печатной версии элементы управления будут скрыты.</p><span class="local-note">Настройки хранятся только в этом браузере и не передаются по ссылке.</span></div>
-          <div class="final-actions"><div class="final-stat"><strong>04</strong><span>РАЗДЕЛА</span></div><div class="final-stat"><strong>03</strong><span>ПАЛИТРЫ</span></div><div class="final-stat"><strong>02</strong><span>МАКЕТА</span></div><button id="print-button" class="primary-button" type="button">Печать / сохранить PDF <b>↗</b></button></div>
+          <div><p class="eyebrow">FINAL DOCUMENT / BRAND GUIDELINES</p><h2>Соберите<br><em>брендбук.</em></h2><p>Проверьте, как выбранные параметры складываются в единую систему. Итоговый документ объединяет концепцию бренда, цвет, типографику, архивный образец и фирменные носители.</p><span class="local-note">Брендбук собирается из текущих настроек и обновляется автоматически.</span></div>
+          <div class="final-actions"><div class="final-stat"><strong>05</strong><span>РАЗДЕЛОВ</span></div><div class="final-stat"><strong>06</strong><span>СТРАНИЦ</span></div><div class="final-stat"><strong>02</strong><span>НОСИТЕЛЯ</span></div><button class="primary-button" data-go="brandbook" type="button">Открыть итоговый брендбук <b>↗</b></button></div>
         </div>
-        <div class="page-footer"><span>APPLICATION / BRAND OUTPUT</span><button class="next-button" data-go="brand">Вернуться к началу <b>↗</b></button></div>
+        <div class="page-footer"><span>APPLICATION / BRAND OUTPUT</span><button class="next-button" data-go="brandbook">Собрать брендбук <b>↗</b></button></div>
+      </section>
+
+      <!-- 05 FINAL BRANDBOOK -->
+      <section class="page-section" id="page-brandbook" data-section="brandbook" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow"><span>05</span> / ИТОГОВЫЙ ДОКУМЕНТ</p>
+            <h1>Система обрела <em>форму.</em></h1>
+            <p class="intro">Здесь собраны все решения, выбранные в предыдущих разделах. Проверьте страницы брендбука и сохраните итоговый документ в PDF.</p>
+          </div>
+          <div class="heading-stamp"><span>DOCUMENT</span><strong>06</strong><small>BRAND GUIDELINES</small></div>
+        </div>
+
+        <div class="brandbook-toolbar">
+          <div>
+            <p class="eyebrow">LIVE DOCUMENT / 2026</p>
+            <h2><span id="brandbook-title">FLORA 404</span> <em>Brand Guidelines</em></h2>
+            <p>Предпросмотр обновляется автоматически при изменении названия, палитры, шрифтов или архивного образца.</p>
+          </div>
+          <button id="print-button" class="brandbook-print-button" type="button"><span>Печать / сохранить PDF</span><b>↗</b></button>
+        </div>
+
+        <div class="brandbook-preview-heading">
+          <div><p class="eyebrow">DOCUMENT PREVIEW</p><h2>Шесть страниц <em>фирменной системы.</em></h2></div>
+          <span class="brandbook-live"><i></i> АКТУАЛЬНАЯ ВЕРСИЯ</span>
+        </div>
+        <div id="brandbook-preview" class="brandbook-preview" aria-label="Предпросмотр итогового брендбука"></div>
+
+        <div class="brandbook-bottom-note">
+          <span class="eyebrow">EXPORT / PDF</span>
+          <p>Для сохранения выберите в окне печати формат A4 и параметр «Сохранить как PDF». Фоновые изображения и цвета рекомендуется оставить включёнными.</p>
+        </div>
+        <div class="page-footer"><span>BRAND GUIDELINES / 06 PAGES</span><button class="next-button" data-go="application">Вернуться к носителям <b>↗</b></button></div>
       </section>
     </main>
   </div>

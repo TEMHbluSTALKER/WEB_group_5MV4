@@ -1,25 +1,96 @@
-@page{size:A4;margin:13mm}
+@page{
+  size:A4;
+  margin:0;
+}
 @media print{
-  body{background:#fff!important;color:#21382A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{
+    width:210mm;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
   .app-shell,.toast,.storage-notice{display:none!important}
-  .print-sheet{display:block!important;font-family:Arial,sans-serif;color:#21382A}
-  .print-sheet img{filter:var(--plant-filter,none)}
-  .print-cover{padding:22mm 0 15mm;border-bottom:1px solid #AEB9A9;margin-bottom:12mm}
-  .print-cover h1{font:700 34pt Arial,sans-serif;letter-spacing:-2px;margin:0 0 5mm}
-  .print-cover p{font:italic 18pt Georgia,serif;margin:0}
-  .print-meta{font:7pt monospace;letter-spacing:1px;margin-top:12mm;color:#61765B}
-  .print-section{page-break-inside:avoid;margin:0 0 10mm}
-  .print-section h2{font:700 16pt Arial,sans-serif;border-bottom:1px solid #CBD3C6;padding-bottom:3mm;margin:0 0 4mm}
-  .print-section p,.print-section li{font:9pt/1.5 Arial,sans-serif}
-  .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-  .print-swatch-row{display:flex;gap:3mm;margin:3mm 0}
-  .print-swatch{height:13mm;flex:1;border:1px solid rgba(0,0,0,.12)}
-  .print-assets{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
-  .print-assets img{width:100%;display:block}
-  .print-poster,.print-social{border:1px solid #CCD3C8;padding:5mm;min-height:90mm;background:#F1F0E7}
-  .print-poster h3,.print-social h3{font:700 19pt Arial,sans-serif;margin:0 0 4mm}
-  .print-small{font:6pt monospace;letter-spacing:.7px}
-  .print-type-role{border-top:1px solid #D4DCCF;padding-top:2mm;margin-top:3mm}
-  .print-type-role p{margin:2mm 0}
-  .print-foot{border-top:1px solid #CBD3C6;padding-top:3mm;margin-top:8mm;font:6pt monospace;color:#71806F}
+  .print-sheet{
+    display:block!important;
+    width:210mm;
+    margin:0!important;
+    padding:0!important;
+    color:#111;
+    font-family:Arial,sans-serif;
+  }
+  .print-sheet .brandbook-page{
+    width:210mm;
+    height:297mm;
+    min-height:297mm;
+    aspect-ratio:auto;
+    box-sizing:border-box;
+    margin:0;
+    padding:16mm;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow:hidden;
+    font-size:12px;
+    break-after:page;
+    page-break-after:always;
+  }
+  .print-sheet .brandbook-page:last-child{
+    break-after:auto;
+    page-break-after:auto;
+  }
+  .print-sheet .book-page-head,.print-sheet .book-page-footer{font-size:7pt}
+  .print-sheet .book-info-grid{display:flex;flex-wrap:wrap;gap:4mm}
+  .print-sheet .book-info-card{flex:1 1 calc(50% - 2mm);min-width:0}
+  .print-sheet .book-info-wide{flex:1 1 100%}
+  .print-sheet .book-section-label{font-size:8pt}
+  .print-sheet .book-page-title{font-size:28pt}
+  .print-sheet .book-cover h1{font-size:46pt}
+  .print-sheet .book-cover-slogan{font-size:23pt}
+  .print-sheet .book-cover-description{font-size:10pt}
+  .print-sheet .book-cover-plant{width:53%;height:57%}
+  .print-sheet .book-info-card h3{font-size:14pt}
+  .print-sheet .book-info-card p{font-size:9pt}
+  .print-sheet .book-manifesto{font-size:18pt}
+  .print-sheet .book-swatch-color{height:28mm}
+  .print-sheet .book-swatch b{font-size:8pt}
+  .print-sheet .book-swatch small{font-size:7pt}
+  .print-sheet .book-color-notes span{font-size:7pt}
+  .print-sheet .book-color-notes b{font-size:9pt}
+  .print-sheet .book-type-meta{font-size:7pt}
+  .print-sheet .book-type-heading{font-size:28pt!important}
+  .print-sheet .book-type-body{font-size:13pt!important}
+  .print-sheet .book-type-tech{font-size:9pt!important}
+  .print-sheet .book-alphabet{font-size:8pt}
+  .print-sheet .book-specimen-latin{font-size:17pt}
+  .print-sheet .book-specimen-data h3{font-size:16pt}
+  .print-sheet .book-specimen-data p{font-size:10pt}
+  .print-sheet .book-status span{font-size:7pt}
+  .print-sheet .book-status b{font-size:8pt}
+  .print-sheet .book-specimen-note{font-size:8pt!important}
+  .print-sheet .book-application-grid{display:block;font-size:0}
+  .print-sheet .book-application-item{
+    display:inline-block;
+    vertical-align:top;
+    width:48%;
+    margin-right:3%;
+    font-size:12px;
+  }
+  .print-sheet .book-application-item:last-child{margin-right:0}
+  .print-sheet .book-application-item:first-child .poster-mockup{height:112mm;aspect-ratio:auto}
+  .print-sheet .book-application-item:last-child .social-mockup{height:82mm;aspect-ratio:auto}
+  .print-sheet .book-application-caption{font-size:7pt}
+  .print-sheet .brandbook-page .poster-mockup,.print-sheet .brandbook-page .social-mockup{
+    width:100%;
+    max-width:none;
+    box-shadow:none;
+  }
+  .print-sheet .brandbook-page .mock-title{font-size:15pt!important}
+  .print-sheet .brandbook-page .mock-slogan{font-size:8pt!important}
+  .print-sheet .brandbook-page .mock-top,.print-sheet .brandbook-page .mock-bottom{font-size:6pt!important}
+  .print-sheet img{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
 }

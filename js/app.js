@@ -8,7 +8,7 @@ let toastTimer;
 const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 
-const pageNames = { brand:"БРЕНД", color:"ЦВЕТ", type:"ТИПОГРАФИКА", application:"ПРИМЕНЕНИЕ" };
+const pageNames = { brand:"БРЕНД", color:"ЦВЕТ", type:"ТИПОГРАФИКА", application:"ПРИМЕНЕНИЕ", brandbook:"ИТОГОВЫЙ БРЕНДБУК" };
 
 function escapeHTML(value="") {
   return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[char]));
@@ -61,6 +61,7 @@ function updateBrand(){
   const slogan=escapeHTML(state.slogan.trim() || "Архив невозможной флоры");
   $("#hero-brand-name").innerHTML=name.replace(/404/g,"<span>404</span>");
   $("#hero-brand-slogan").textContent=state.slogan || "Архив невозможной флоры";
+  const brandbookTitle=$("#brandbook-title"); if(brandbookTitle) brandbookTitle.textContent=state.name.trim() || "FLORA 404";
   $("#field-name").value=state.name;
   $("#field-slogan").value=state.slogan;
   $("#field-audience").value=state.audience;
@@ -148,20 +149,149 @@ function renderMockups(){
   $("#specimen-select").value=state.specimenId;
 }
 function renderPrintSheet(){
-  const p=currentPalette(), headingFont=fontFor("heading"), bodyFont=fontFor("body"), techFont=fontFor("tech"), s=currentSpecimen();
-  const name=escapeHTML(state.name), slogan=escapeHTML(state.slogan);
-  const safe=(v)=>escapeHTML(v||"—");
+  const p=currentPalette();
+  const headingFont=fontFor("heading"), bodyFont=fontFor("body"), techFont=fontFor("tech");
+  const s=currentSpecimen();
+  const safe=(value)=>escapeHTML(value || "—");
+  const name=safe(state.name.trim() || "FLORA 404");
+  const slogan=safe(state.slogan.trim() || "Архив невозможной флоры");
   const swatches=p.swatches
     ? p.swatches.map((hex,index)=>[p.swatchLabels?.[index] || `Цвет ${index+1}`,hex])
     : [["Фон",p.bg],["Текст",p.ink],["Акцент",p.accent],["Дополнительный",p.soft]];
-  $("#print-sheet").innerHTML=`
-    <div class="print-cover"><div class="print-meta">BOTANICAL ANOMALY ARCHIVE / BRAND GUIDELINES / 2026</div><h1>${name}</h1><p>${slogan}</p><div class="print-meta">FL—404—${s.id} &nbsp; / &nbsp; SPECIMEN ${s.id}</div></div>
-    <section class="print-section"><h2>01 / Бриф бренда</h2><p><b>Аудитория:</b> ${safe(state.audience)}</p><p><b>Цель:</b> ${safe(state.goal)}</p><p><b>Характер:</b> ${safe(state.character)}</p></section>
-    <section class="print-section"><h2>02 / Цветовая система — ${p.name}</h2><div class="print-swatch-row">${swatches.map(([label,hex])=>`<div class="print-swatch" style="background:${hex}" title="${label} ${hex}"></div>`).join("")}</div><p>${swatches.map(([label,hex])=>`${label}: ${hex}`).join(" &nbsp; · &nbsp; ")}</p></section>
-    <section class="print-section"><h2>03 / Типографическая система</h2><div class="print-type-role"><p><b>Заголовки:</b> ${headingFont.label} · ${state.headingWeight} · ${state.headingSize}px</p><p style="font-family:${headingFont.family};font-size:${Math.min(state.headingSize,34)}px;font-weight:${state.headingWeight}">${safe(state.typeHeading)}</p></div><div class="print-type-role"><p><b>Основной текст:</b> ${bodyFont.label} · ${state.bodyWeight} · ${state.bodySize}px</p><p style="font-family:${bodyFont.family};font-size:${state.bodySize}px;font-weight:${state.bodyWeight}">${safe(state.typeBody)}</p></div><div class="print-type-role"><p><b>Технические подписи:</b> ${techFont.label} · ${state.techWeight} · ${state.techSize}px</p><p class="print-small" style="font-family:${techFont.family};font-weight:${state.techWeight};font-size:${state.techSize}px">FL—404—${s.id} / ${s.latin.toUpperCase()} / STATUS: ${s.status}</p></div></section>
-    <section class="print-section"><h2>04 / Архивный образец</h2><div class="print-grid"><div><p><b>${s.name}</b> / <i>${s.latin}</i></p><p>${s.property}</p><p class="print-small">FL—404—${s.id} / ${s.status}</p></div><img src="${s.file}" alt="${s.name}" style="width:100%;max-height:65mm;object-fit:contain"></div></section>
-    <section class="print-section"><h2>05 / Фирменные носители</h2><div class="print-assets"><div class="print-poster"><div class="print-small">01 / POSTER</div><h3>${name}</h3><p>${slogan}</p><img src="${s.file}" alt="" style="width:100%;height:53mm;object-fit:contain"><p class="print-small">${s.latin} / FL—404—${s.id}</p></div><div class="print-social"><div class="print-small">02 / SOCIAL CARD</div><h3>${name}</h3><p>${slogan}</p><img src="${s.file}" alt="" style="width:100%;height:53mm;object-fit:contain"><p class="print-small">${s.latin} / ARCHIVE ENTRY</p></div></div></section>
-    <div class="print-foot">FLORA 404 · АРХИВ НЕВОЗМОЖНОЙ ФЛОРЫ · НАСТРОЙКИ ЭТОГО БРЕНДБУКА СОХРАНЕНЫ ЛОКАЛЬНО</div>`;
+  const pageFonts=`--page-heading-font:${headingFont.family};--page-body-font:${bodyFont.family};--page-tech-font:${techFont.family};--page-heading-weight:${state.headingWeight};--page-body-weight:${state.bodyWeight};--page-tech-weight:${state.techWeight};`;
+  const lightPage=`${pageFonts}--page-bg:${p.surface};--page-ink:${p.ink};--page-accent:${p.accent};--page-muted:${p.muted};--page-line:${p.line};--page-soft:${p.soft};`;
+  const colorPage=`${pageFonts}--page-bg:${p.bg};--page-ink:${p.ink};--page-accent:${p.accent};--page-muted:${p.muted};--page-line:${p.line};--page-soft:${p.soft};`;
+  const darkPage=`${pageFonts}--page-bg:${p.inverseBg};--page-ink:${p.inverseText};--page-accent:${p.inverseAccent};--page-muted:${p.inverseMuted};--page-line:${p.inverseLine};--page-soft:${p.inverseSoft};`;
+  const swatchMarkup=swatches.map(([label,hex],index)=>`
+    <div class="book-swatch">
+      <span class="book-swatch-color" style="background:${hex}"></span>
+      <b>${escapeHTML(hex.toUpperCase())}</b>
+      <small>${escapeHTML(label)}</small>
+    </div>`).join("");
+  const posterMarkup=$("#poster-mockup").outerHTML.replace(' id="poster-mockup"',"");
+  const socialMarkup=$("#social-mockup").outerHTML.replace(' id="social-mockup"',"");
+  const documentMarkup=`
+    <article class="brandbook-page book-cover" style="${darkPage}">
+      <div class="book-cover-top">
+        <svg class="book-cover-mark" viewBox="0 0 52 52" aria-hidden="true">
+          <circle cx="26" cy="26" r="22"></circle>
+          <path d="M26 42V11M26 27C12 28 11 15 20 15c4 0 6 5 6 12ZM26 22c14 0 15-13 6-13-4 0-6 5-6 13ZM26 35c10 2 13-7 7-9-4-1-7 4-7 9Z"></path>
+          <path d="M6 26h6m28 0h6M26 4v6m0 32v6"></path>
+        </svg>
+        <span class="book-kicker">BOTANICAL ANOMALY ARCHIVE<br>BRAND GUIDELINES / 2026</span>
+      </div>
+      <div class="book-cover-copy">
+        <p class="book-overline">IDENTITY SYSTEM / FIELD NOTES № 004</p>
+        <h1>${name}</h1>
+        <p class="book-cover-slogan">${slogan}</p>
+        <span class="book-cover-rule"></span>
+        <p class="book-cover-description">Визуальная система архива невозможной флоры: от исследовательской идеи до фирменных носителей.</p>
+      </div>
+      <img class="book-cover-plant" src="${s.file}" alt="${safe(s.name)}" style="filter:${p.plantFilter || "none"}">
+      <div class="book-cover-bottom">
+        <span>FL—404—${s.id} / SPECIMEN ${s.id}</span>
+        <span>01 — 06</span>
+      </div>
+    </article>
+
+    <article class="brandbook-page" style="${lightPage}">
+      <div class="book-page-head"><span>01 / BRAND FOUNDATION</span><span>${name}</span></div>
+      <div class="book-section-label">IDENTITY / ПАСПОРТ БРЕНДА</div>
+      <h2 class="book-page-title">Идея, которая<br><em>становится архивом.</em></h2>
+      <p class="book-lead">${slogan}</p>
+      <div class="book-info-grid">
+        <section class="book-info-card book-info-wide">
+          <span class="book-info-index">01 / ЦЕЛЬ</span>
+          <h3>Назначение проекта</h3>
+          <p>${safe(state.goal)}</p>
+        </section>
+        <section class="book-info-card">
+          <span class="book-info-index">02 / АУДИТОРИЯ</span>
+          <h3>Для кого существует архив</h3>
+          <p>${safe(state.audience)}</p>
+        </section>
+        <section class="book-info-card">
+          <span class="book-info-index">03 / ХАРАКТЕР</span>
+          <h3>Характер бренда</h3>
+          <p>${safe(state.character)}</p>
+        </section>
+      </div>
+      <blockquote class="book-manifesto">«Мы исследуем то, чего не существует. И документируем то, что невозможно объяснить.»</blockquote>
+      <div class="book-page-footer"><span>FLORA 404 / BRAND FOUNDATION</span><span>02</span></div>
+    </article>
+
+    <article class="brandbook-page" style="${colorPage}">
+      <div class="book-page-head"><span>02 / CHROMATIC SYSTEM</span><span>COLOR INDEX</span></div>
+      <div class="book-section-label">ЦВЕТОВАЯ СИСТЕМА</div>
+      <h2 class="book-page-title">Цвет — это <em>среда.</em></h2>
+      <p class="book-lead">${escapeHTML(p.name)} — ${escapeHTML(p.description || "Выбранная цветовая система бренда.")}</p>
+      <div class="book-swatch-grid">${swatchMarkup}</div>
+      <div class="book-color-notes">
+        <div><span>ОСНОВНОЙ ФОН</span><b>${p.bg}</b></div>
+        <div><span>ОСНОВНОЙ ТЕКСТ</span><b>${p.ink}</b></div>
+        <div><span>АКЦЕНТ</span><b>${p.accent}</b></div>
+      </div>
+      <div class="book-color-sample">
+        <span>LIVE COLOR APPLICATION</span>
+        <strong>${name}</strong>
+        <em>${slogan}</em>
+        <small>FL—404—${s.id} / ARCHIVE ENTRY</small>
+      </div>
+      <div class="book-page-footer"><span>COLOR SYSTEM / ${escapeHTML(p.name.toUpperCase())}</span><span>03</span></div>
+    </article>
+
+    <article class="brandbook-page" style="${lightPage}">
+      <div class="book-page-head"><span>03 / TYPOGRAPHIC SYSTEM</span><span>TYPE SPECIMEN</span></div>
+      <div class="book-section-label">ТИПОГРАФИЧЕСКАЯ СИСТЕМА</div>
+      <h2 class="book-page-title">Форма <em>звучания.</em></h2>
+      <p class="book-lead">Три гарнитуры распределяют роли: выразительность, удобство чтения и точность архивной маркировки.</p>
+      <section class="book-type-role">
+        <div class="book-type-meta"><b>01 / ЗАГОЛОВКИ</b><span>${headingFont.label} · ${state.headingWeight} · ${state.headingSize}px</span></div>
+        <p class="book-type-heading" style="font-family:${headingFont.family};font-weight:${state.headingWeight};font-size:${Math.max(1.4,Math.min(state.headingSize/16,3))}em">${safe(state.typeHeading)}</p>
+      </section>
+      <section class="book-type-role">
+        <div class="book-type-meta"><b>02 / ОСНОВНОЙ ТЕКСТ</b><span>${bodyFont.label} · ${state.bodyWeight} · ${state.bodySize}px</span></div>
+        <p class="book-type-body" style="font-family:${bodyFont.family};font-weight:${state.bodyWeight};font-size:${Math.max(.9,Math.min(state.bodySize/12,1.5))}em">${safe(state.typeBody)}</p>
+      </section>
+      <section class="book-type-role">
+        <div class="book-type-meta"><b>03 / ТЕХНИЧЕСКИЕ ПОДПИСИ</b><span>${techFont.label} · ${state.techWeight} · ${state.techSize}px</span></div>
+        <p class="book-type-tech" style="font-family:${techFont.family};font-weight:${state.techWeight};font-size:${Math.max(.7,Math.min(state.techSize/12,1.15))}em">FL—404—${s.id} / ${s.latin.toUpperCase()} / STATUS: ${s.status}</p>
+      </section>
+      <div class="book-alphabet">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789 / № ! ? &amp; %</div>
+      <div class="book-page-footer"><span>TYPOGRAPHY / 03 TYPE ROLES</span><span>04</span></div>
+    </article>
+
+    <article class="brandbook-page book-specimen-page" style="${darkPage}">
+      <div class="book-page-head"><span>04 / ARCHIVE SPECIMEN</span><span>ENTRY ${s.id}</span></div>
+      <div class="book-section-label">БОТАНИЧЕСКИЙ ОБРАЗЕЦ</div>
+      <h2 class="book-page-title">${safe(s.name)}</h2>
+      <p class="book-specimen-latin">${escapeHTML(s.latin)}</p>
+      <div class="book-specimen-layout">
+        <div class="book-specimen-image-wrap"><img src="${s.file}" alt="${safe(s.name)}" style="filter:${p.plantFilter || "none"}"></div>
+        <div class="book-specimen-data">
+          <span class="book-info-index">FL—404—${s.id}</span>
+          <h3>Описание наблюдения</h3>
+          <p>${safe(s.property)}</p>
+          <div class="book-status"><span>STATUS</span><b>${escapeHTML(s.status)}</b></div>
+          <p class="book-specimen-note">Образец включён в архив невозможной флоры и представлен в фирменной системе как визуальный символ исследовательского проекта.</p>
+        </div>
+      </div>
+      <div class="book-page-footer"><span>BOTANICAL ANOMALY ARCHIVE / SPECIMEN ${s.id}</span><span>05</span></div>
+    </article>
+
+    <article class="brandbook-page book-applications-page" style="${lightPage}">
+      <div class="book-page-head"><span>05 / BRAND APPLICATIONS</span><span>OUTPUT / 02</span></div>
+      <div class="book-section-label">ПРИМЕНЕНИЕ ФИРМЕННОГО СТИЛЯ</div>
+      <h2 class="book-page-title">Архив выходит <em>в мир.</em></h2>
+      <p class="book-lead">Выбранные параметры применены к двум носителям. Композиция: ${state.layoutId==="dossier"?"B / Досье":"A / Гербарий"}.</p>
+      <div class="book-application-grid">
+        <div class="book-application-item"><span class="book-application-caption">01 / POSTER · A3</span>${posterMarkup}</div>
+        <div class="book-application-item"><span class="book-application-caption">02 / SOCIAL CARD · 1:1</span>${socialMarkup}</div>
+      </div>
+      <div class="book-page-footer"><span>FLORA 404 / BRAND APPLICATIONS</span><span>06</span></div>
+    </article>`;
+  $("#brandbook-preview").innerHTML=documentMarkup;
+  $("#print-sheet").innerHTML=documentMarkup;
 }
 function updateAll(){
   applyTheme(); updateBrand(); renderPaletteCards(); updateTypography(); renderMockups(); renderPrintSheet();
@@ -213,11 +343,19 @@ $("#reset-button").addEventListener("click",()=>{
   updateAll();showToast("Демонстрационные настройки восстановлены");
   $("#saved-inline").textContent=storageAvailable?"● Черновик сохранён":"● Без сохранения";
 });
-$("#print-button").addEventListener("click",()=>{
+$("#print-button").addEventListener("click",async()=>{
   if(!state.name.trim()||!state.slogan.trim()){
     setPage("brand");showToast("Заполните обязательные поля названия и слогана");return;
   }
-  renderPrintSheet();window.print();
+  renderPrintSheet();
+  try{
+    if(document.fonts?.ready) await document.fonts.ready;
+    const images=[...$("#print-sheet").querySelectorAll("img")];
+    await Promise.all(images.map(image=>image.complete
+      ? Promise.resolve()
+      : new Promise(resolve=>{image.onload=resolve;image.onerror=resolve;})));
+  }catch(error){}
+  window.print();
 });
 
 if(!storageAvailable){
